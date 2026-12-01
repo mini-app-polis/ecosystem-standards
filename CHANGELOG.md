@@ -1,3 +1,10 @@
+## [7.40.2](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.40.1...v7.40.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **standards:** a caller of the canonical pipeline satisfies CD-026, CD-031, TEST-012 and TEST-019 through its stages ([59ef00f](https://github.com/mini-app-polis/ecosystem-standards/commit/59ef00ff15dc04674f3a5f92cc6e1697dcc4a319))
+
 ## [7.40.1](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.40.0...v7.40.1) (2026-12-01)
 
 
