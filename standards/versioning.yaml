@@ -119,8 +119,9 @@ standards:
     applies_to: [pipeline-cog, trigger-cog, api-service, static-site, react-app]
     description: >
       The release job installs semantic-release and the plugins its .releaserc
-      lists from the lockfile committed in mini-app-polis/.github, beside the
-      semantic-release action (.github/actions/semantic-release), with npm ci.
+      lists from the lockfile committed in mini-app-polis/.github
+      (tools/semantic-release, which the semantic-release action
+      .github/actions/semantic-release installs from), with npm ci.
       It does so by calling the shared release workflow
       (mini-app-polis/.github/.github/workflows/release.yml), or, in a release
       job that has steps of its own, by using the semantic-release action as a
