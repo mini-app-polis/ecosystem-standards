@@ -178,7 +178,10 @@ standards:
       includes shared-library, which TypeScript libraries are too). Otherwise
       read pyproject.toml for a [tool.mypy] table, parsed as TOML so a
       commented-out section does not count, and scan .github/workflows/ for a
-      non-comment line invoking mypy. Three findings, each with its own
+      non-comment line invoking mypy. A job calling the canonical pipeline's
+      test stage (`pipeline.yml` or `stages-test.yml`) runs mypy unless it
+      passes a `typecheck` input without it, since that input's default is
+      `uv run mypy src/`. Three findings, each with its own
       suggestion: nothing typechecks the repo (no config and no CI step);
       config declared but not run in CI; run in CI with no config.
       Exemptions and deferrals are applied by the runner from evaluator.yaml
@@ -451,7 +454,10 @@ standards:
           `vitest --coverage` or `pnpm test:coverage`. A job calling
           mini-app-polis/.github's python-test.yml satisfies this unless it
           passes `pytest-args` without --cov, since that workflow runs
-          pytest with --cov=src by default.
+          pytest with --cov=src by default. In a Python repo, so does a job
+          calling the canonical pipeline's test stage (`pipeline.yml` or
+          `stages-test.yml`) unless it passes `unit-pytest-args` without
+          --cov, since that input's default carries --cov=src.
       (2) A floor is declared. Python (pyproject.toml present): a numeric
           `fail_under` greater than zero in `[tool.coverage.report]`,
           parsed as TOML so a commented-out line does not count.

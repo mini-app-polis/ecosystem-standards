@@ -1260,6 +1260,11 @@ standards:
             Terraform root, runs after the change ships: its `needs:`
             reaches a job that runs `semantic-release` or, in a Terraform
             root, `terraform apply`. Flag one that can run before it.
+        The canonical pipeline's pre-release evaluation stage is that
+        request, placed by the pipeline after the test stage and before the
+        release: a push-triggered job calling `pipeline.yml`, or
+        `stages-evaluate.yml` with `phase: pre-release`, satisfies (1) and
+        (2) when no job calls evaluate.yml.
     origin: >
       2026-09: splitting deejaytools-com into a website and an API left
       both repos without the evaluate job every other repo in the fleet
@@ -1641,6 +1646,9 @@ standards:
           deploy, evaluate}, naming the offending job. A caller of the
           canonical pipeline (CD-041) is checked by CD-041 and CD-042
           instead: skip the repo when `jobs.pipeline` calls `pipeline.yml`.
+          A job calling one of the pipeline's stage workflows
+          (`stages-*.yml` in mini-app-polis/.github) is a stage of that
+          pipeline, named by its stage graph, and is not flagged.
       Only `.github/workflows/ci.yml` is in scope. Scheduled and
       dispatch-triggered workflows are not pipelines and are not checked.
     origin: >
