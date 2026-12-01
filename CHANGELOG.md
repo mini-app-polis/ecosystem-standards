@@ -1,3 +1,10 @@
+## [7.40.1](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.40.0...v7.40.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **VER-006:** the shared release lockfile is in tools/semantic-release ([e4a9d22](https://github.com/mini-app-polis/ecosystem-standards/commit/e4a9d2226b5c4a9be32dcc5036d05e0563d460d8))
+
 # [7.40.0](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.39.1...v7.40.0) (2026-11-17)
 
 
