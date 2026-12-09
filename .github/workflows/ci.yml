@@ -71,6 +71,15 @@ jobs:
       - name: Compile standards catalog
         run: python3 scripts/compile_catalog.py
 
+      # The scripts' own tests: unit (urlopen replaced) and integration (real
+      # sockets on 127.0.0.1). Neither reaches the network; the live contract
+      # suite against the dev API is contract.yml.
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests/unit -v
+
+      - name: Integration tests
+        run: python3 -m unittest discover -s tests/integration -v
+
       # facts.json holds the figures this repo owns (service counts, ADRs,
       # rules); `facts check` fails when it no longer matches facts.yaml.
       - name: Install uv
