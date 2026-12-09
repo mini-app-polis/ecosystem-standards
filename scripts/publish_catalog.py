@@ -21,7 +21,9 @@ needing a branch here.
 pushed by this point, so a silent failure leaves a released version that
 nothing can be evaluated against — the catalog would simply be one release
 behind, and every finding would pin the wrong rubric without anything
-saying so. Re-running the job republishes safely.
+saying so. A connection dropped before any answer is sent again once, since
+re-sending is idempotent; anything else fails. Re-running the job
+republishes safely.
 
 Stdlib only. This repo declares no Python dependencies beyond PyYAML for
 the catalog scripts, and a publisher is not a reason to grow that.
@@ -41,6 +43,7 @@ import json
 import os
 import sys
 import subprocess
+import time
 import urllib.error
 import urllib.request
 
@@ -52,6 +55,21 @@ _ENDPOINT = "/v1/standards/catalog"
 #: Generous, because the payload is a few hundred kilobytes and the cost of
 #: a spurious timeout here is a released version with no catalog.
 _TIMEOUT_SECONDS = 60
+
+#: How many times a publish is sent when the connection drops before any
+#: response arrives. One retry, not a loop: a single dropped connection on
+#: the way through the edge is the failure this covers, and a second in a
+#: row is a real outage that should fail the job rather than be waited out.
+#:
+#: Safe because publishes are idempotent — re-sending the same catalog is
+#: answered 200 with ``created: false`` if the first attempt was stored
+#: after all, and stores it if it was not. A reset here otherwise costs a
+#: released version its catalog.
+_ATTEMPTS = 2
+
+#: Pause before the retry, long enough for a reset connection's path through
+#: the edge to be replaced.
+_RETRY_DELAY_SECONDS = 2.0
 
 #: Identifies this client to the API's edge.
 #:
@@ -145,8 +163,47 @@ def check_version_matches_tag(version: str) -> str | None:
     return None
 
 
+def is_dropped_connection(exc: BaseException) -> bool:
+    """Whether a publish failed because the connection dropped, with no answer.
+
+    A connection reset, an aborted connection, a broken pipe or a server that
+    closed without responding — urllib raises these either directly or
+    wrapped in a ``URLError``, depending on whether the request or the
+    response was in flight. Each means the API's answer never arrived, so
+    sending again is the only way to get one.
+
+    Anything with an answer is not: an ``HTTPError`` is the API (or the edge)
+    replying, and ``publish`` returns it rather than raising. A timeout is
+    not retried either — sixty seconds with nothing back is a stalled API,
+    and another sixty would only delay the failure.
+    """
+    if isinstance(exc, urllib.error.HTTPError):
+        return False
+    if isinstance(exc, urllib.error.URLError):
+        return isinstance(exc.reason, ConnectionError)
+    return isinstance(exc, ConnectionError)
+
+
+def _send(request: urllib.request.Request) -> tuple[int, dict]:
+    """Send one request. Returns (status, parsed body); raises on transport failure."""
+    try:
+        with urllib.request.urlopen(request, timeout=_TIMEOUT_SECONDS) as response:
+            return response.status, json.loads(response.read() or b"{}")
+    except urllib.error.HTTPError as exc:
+        raw = exc.read() or b"{}"
+        try:
+            return exc.code, json.loads(raw)
+        except json.JSONDecodeError:
+            return exc.code, {"raw": raw.decode("utf-8", "replace")[:500]}
+
+
 def publish(base_url: str, api_key: str, catalog: dict) -> tuple[int, dict]:
-    """POST the catalog. Returns (status, parsed body)."""
+    """POST the catalog. Returns (status, parsed body).
+
+    Sent again, once, when the connection drops before an answer arrives
+    (``is_dropped_connection``); any other transport failure, or a second
+    drop, raises.
+    """
     body = json.dumps(catalog).encode("utf-8")
     request = urllib.request.Request(
         base_url.rstrip("/") + _ENDPOINT,
@@ -158,15 +215,20 @@ def publish(base_url: str, api_key: str, catalog: dict) -> tuple[int, dict]:
             "User-Agent": _USER_AGENT.format(version=catalog.get("version", "0")),
         },
     )
-    try:
-        with urllib.request.urlopen(request, timeout=_TIMEOUT_SECONDS) as response:
-            return response.status, json.loads(response.read() or b"{}")
-    except urllib.error.HTTPError as exc:
-        raw = exc.read() or b"{}"
+    for attempt in range(1, _ATTEMPTS + 1):
         try:
-            return exc.code, json.loads(raw)
-        except json.JSONDecodeError:
-            return exc.code, {"raw": raw.decode("utf-8", "replace")[:500]}
+            return _send(request)
+        except Exception as exc:  # noqa: BLE001 — classified below
+            if attempt == _ATTEMPTS or not is_dropped_connection(exc):
+                raise
+            print(
+                f"publish: connection dropped before an answer ({exc}); "
+                f"sending again in {_RETRY_DELAY_SECONDS:g}s "
+                f"(attempt {attempt + 1} of {_ATTEMPTS})",
+                file=sys.stderr,
+            )
+            time.sleep(_RETRY_DELAY_SECONDS)
+    raise AssertionError("unreachable: the last attempt returns or raises")
 
 
 def main(argv: list[str] | None = None) -> int:
