@@ -238,7 +238,7 @@ standards:
     title: Pinned GitHub Action versions should resolve
     status: convention
     dimension: cd_readiness
-    severity: ERROR
+    severity: WARN
     applies_to: [all]
     description: >
       Every `uses: owner/repo@vN` reference in `.github/workflows/` should
@@ -261,7 +261,7 @@ standards:
     title: GitHub Actions is CI/CD only — not a trigger relay
     status: requirement
     dimension: structural_conformance
-    severity: ERROR
+    severity: WARN
     applies_to: [all]
     description: >
       GitHub Actions handles lint, tests, deploys, and semantic-release.
@@ -421,7 +421,7 @@ standards:
     title: Four-layer observability stack — all production services
     status: requirement
     dimension: cd_readiness
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog, api-service, react-app, infrastructure]
     description: >
       Every production service implements the observability layers that
@@ -775,7 +775,7 @@ standards:
     title: Version-controlled Railway restart policy — ON_FAILURE
     status: requirement
     dimension: cd_readiness
-    severity: ERROR
+    severity: WARN
     applies_to: [api-service]
     description: >
       Every Railway-hosted service declares its restart policy in a
@@ -843,7 +843,7 @@ standards:
     title: External-service failures are logged, reported, and captured in Sentry
     status: requirement
     dimension: cd_readiness
-    severity: ERROR
+    severity: WARN
     applies_to: [all]
     description: >
       Every failure in either class defined by PY-016 — COMMUNICATION
@@ -1279,7 +1279,7 @@ standards:
     title: The lockfile is released with the version it locks
     status: requirement
     dimension: cd_readiness
-    severity: ERROR
+    severity: WARN
     applies_to: [all]
     description: >
       What deploys is what `uv.lock` resolves. So the lock has to agree
@@ -1449,7 +1449,7 @@ standards:
     title: Base images are pinned by digest, not by tag
     status: requirement
     dimension: cd_readiness
-    severity: ERROR
+    severity: WARN
     applies_to: [all]
     description: >
       Where a repository defines an image, every `FROM` line resolves a

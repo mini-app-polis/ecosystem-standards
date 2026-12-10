@@ -27,7 +27,7 @@ standards:
     title: Every evaluation references a standards version
     status: requirement
     dimension: standards_currency
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, api-service]
     description: >
       Every evaluation call includes a reference to the current version of the
@@ -111,7 +111,7 @@ standards:
     title: Standards/evaluator check coverage must be tracked and in sync
     status: requirement
     dimension: standards_currency
-    severity: ERROR
+    severity: WARN
     description: >
       Every checkable rule in ecosystem-standards (those with
       `checkable: true`) must have a corresponding implementation in

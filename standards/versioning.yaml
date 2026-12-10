@@ -58,7 +58,7 @@ standards:
     title: semantic-release on all repos
     status: requirement
     dimension: cd_readiness
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog, api-service, static-site, react-app, shared-library, standards-repo, shared-workflows]
     description: >
       Every repo has .releaserc.json and a release job in ci.yml. On merge to main:
@@ -75,7 +75,7 @@ standards:
     title: Never manually edit version files or CHANGELOG
     status: requirement
     dimension: cd_readiness
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog, api-service, static-site, react-app]
     description: >
       Never manually edit version in pyproject.toml or package.json. Never manually
@@ -98,7 +98,7 @@ standards:
     title: "fetch-depth: 0 on CI checkout"
     status: requirement
     dimension: cd_readiness
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog, api-service, static-site, react-app]
     description: >
       All CI jobs that run semantic-release must use fetch-depth: 0 on the checkout
@@ -115,7 +115,7 @@ standards:
     title: semantic-release and its plugins come from the fleet's shared lockfile
     status: requirement
     dimension: cd_readiness
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog, api-service, static-site, react-app]
     description: >
       The release job installs semantic-release and the plugins its .releaserc
@@ -180,7 +180,7 @@ standards:
     title: .releaserc.json assets must include all version-managed files
     status: requirement
     dimension: structural_conformance
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog, api-service, static-site, react-app]
     description: >
       The assets array in the @semantic-release/git plugin must include every

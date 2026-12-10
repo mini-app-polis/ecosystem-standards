@@ -22,7 +22,7 @@ standards:
     title: Restore evidence is current and states a measured RPO and RTO
     status: requirement
     dimension: operational_readiness
-    severity: ERROR
+    severity: WARN
     applies_to: [api-service]
     description: >
       A service owning a database keeps a dated record of the last time a

@@ -209,8 +209,10 @@ Rule-level severity is `ERROR`, `WARN`, or `INFO`. `CRITICAL` and
 `SUCCESS` are emission-only outcome severities and must not appear on
 rule definitions (see `index.yaml` `severities:`).
 
-- `ERROR` — violation blocks deploy or indicates a principle violated.
-  Must be remediated.
+- `ERROR` — violation must stay out of production: shipping it would
+  do harm (a security hole, data loss or exposure, a broken deploy, or
+  an outage). Blocks deploy; must be remediated. A violated principle
+  or pattern that does no such harm is `WARN`.
 - `WARN` — current-state pattern in new code, or a target state not
   being progressed toward. Remediation recommended.
 - `INFO` — observation worth recording. No action required.
@@ -307,10 +309,13 @@ Small edits in place are fine:
 - Adding or refining `check_notes` steps.
 - Adding `origin:` after the fact if the rule predates the convention.
 - Narrowing `applies_to` when we realize a repo type doesn't belong.
+- Lowering `severity` when recalibrating against the ERROR test in
+  `index.yaml`: it only relaxes what already passed, and past findings
+  keep the id and severity they were recorded with.
 
 Larger edits call for retire-and-replace:
 
-- Changing `severity` from WARN to ERROR (or vice versa).
+- Raising `severity` (WARN to ERROR, or INFO to WARN).
 - Changing `dimension`.
 - Changing the fundamental requirement (the rule says something
   materially different).

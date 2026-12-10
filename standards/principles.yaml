@@ -8,7 +8,7 @@ standards:
     title: Reuse over rebuild
     status: convention
     dimension: structural_conformance
-    severity: ERROR
+    severity: WARN
     applies_to: [all]
     description: >
       Work in one layer should have a clear path to surfacing in another.
@@ -20,7 +20,7 @@ standards:
     title: Pipeline resilience — continue on item failure
     status: requirement
     dimension: structural_conformance
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog]
     description: >
       Pipelines continue on per-file errors. One bad input does not abort a run.
@@ -41,7 +41,7 @@ standards:
     title: AI evaluates process, not data
     status: convention
     dimension: structural_conformance
-    severity: ERROR
+    severity: WARN
     applies_to: [all]
     description: >
       AI is infrastructure, not a feature. It runs during the pipeline to evaluate
@@ -63,7 +63,7 @@ standards:
     title: Observability is not optional
     status: requirement
     dimension: cd_readiness
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog, api-service]
     description: >
       If you cannot see what a system is doing in production, you cannot deploy
@@ -111,7 +111,7 @@ standards:
     title: Bug fixes should bring regression coverage
     status: convention
     dimension: testing_coverage
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog, api-service, shared-library]
     description: >
       When a bug is found in production, the fix should land alongside

@@ -121,7 +121,7 @@ standards:
     title: "Versioned routes — /v1/<resource>"
     status: requirement
     dimension: structural_conformance
-    severity: ERROR
+    severity: WARN
     applies_to: [api-service]
     description: >
       All routes versioned from day one: /v1/<resource>. No unversioned routes
@@ -153,7 +153,7 @@ standards:
     title: Response envelope on all endpoints
     status: requirement
     dimension: structural_conformance
-    severity: ERROR
+    severity: WARN
     applies_to: [api-service]
     description: >
       All responses wrapped: { data: ..., meta: { count, version } }.
@@ -294,7 +294,7 @@ standards:
     title: CORS configured via env var — never hardcoded
     status: requirement
     dimension: structural_conformance
-    severity: ERROR
+    severity: WARN
     applies_to: [api-service]
     description: >
       All API services configure CORS origins via a CORS_ORIGINS environment

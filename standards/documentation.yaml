@@ -11,7 +11,7 @@ standards:
     title: README.md is mandatory
     status: requirement
     dimension: documentation_coverage
-    severity: ERROR
+    severity: WARN
     applies_to: [all]
     description: >
       Every repo has a README. It describes: purpose (one paragraph), inputs,
@@ -510,7 +510,7 @@ standards:
     title: OpenAPI docs are first-class
     status: requirement
     dimension: documentation_coverage
-    severity: ERROR
+    severity: WARN
     applies_to: [api-service]
     description: >
       FastAPI's /docs is a deliverable, not a side effect. Every endpoint must

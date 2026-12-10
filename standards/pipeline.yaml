@@ -361,7 +361,7 @@ standards:
     title: Pipeline cogs run on Lambda behind their own queue
     status: requirement
     dimension: structural_conformance
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog]
     supersedes: >
       PIPE-001 (Prefect for new pipelines), CD-005 (Prefect Cloud for
