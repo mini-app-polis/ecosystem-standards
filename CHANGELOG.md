@@ -1,3 +1,10 @@
+## [7.41.1](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.41.0...v7.41.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **standards:** META-001 is met by calling the canonical pipeline, whose release stage runs semantic-release ([9ffe0bb](https://github.com/mini-app-polis/ecosystem-standards/commit/9ffe0bb1239e92cb43e355792becf37f08ffb703))
+
 # [7.41.0](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.40.2...v7.41.0) (2026-12-10)
 
 
