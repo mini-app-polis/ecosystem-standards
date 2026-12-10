@@ -1,153 +1,115 @@
 name: CI
 
+# The canonical pipeline, from mini-app-polis/.github at its current major
+# (that repository's README, "The canonical pipeline"), with this
+# repository's inputs: the catalog profile, whose stages are this
+# repository's own commands. Every stage is a job of this one run, so the
+# run's graph shows every stage of a commit with its result.
+#
+# The catalog has no artifact and nothing for the pipeline to deploy: once
+# release has cut a version on main, the publish job below compiles the
+# catalog from the release tag and posts it to the production API, and the
+# fleet sweep grades every repository against it.
 on:
   push:
     branches: [main, dev]
   pull_request:
-    branches: [main, dev]
 
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  # Delegates to the fleet's shared security workflow: gitleaks over full
-  # history, an osv-scanner dependency audit, and semgrep. Pinned at @v2
-  # rather than @v1 because this repo carries a package.json (for
-  # semantic-release) with no committed lockfile — v1's `npm ci` fails on
-  # that, and v2's osv-scanner path treats it as "no Node dependencies
-  # declared" and skips, which is the truthful answer.
-  #
-  # sbom: false and no gitleaks pre-commit hook — SEC-005 and SEC-001 do
-  # not list standards-repo in their applies_to.
-  security:
-    uses: mini-app-polis/.github/.github/workflows/security.yml@v3
-    with:
-      language: typescript
-      package-manager: npm
-      sbom: false
-
-  test:
-    name: Validate and compile catalog
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - name: Install PyYAML
-        run: pip install pyyaml
-
-      # Enforces the META rules, the canonical enums read from index.yaml
-      # and definitions-of-done.yaml, and the structural integrity of the
-      # rule catalog. Previously an inline heredoc here; now a script, so
-      # it can be run by hand before pushing.
-      - name: Validate standards catalog and META rules
-        run: python3 scripts/validate_catalog.py
-
-      # A commit type that cuts no release can still change what the catalog
-      # says — check_notes and the statuses block are compiled fields, not
-      # commentary. The publish would then be refused as an immutable-version
-      # conflict, after semantic-release had already tagged. Said here instead.
-      #
-      # Needs full history for the tag comparison, which the checkout above
-      # does not fetch by default.
-      - name: Fetch tags for the release-type check
-        run: git fetch --tags --force --prune --unshallow || git fetch --tags --force
-
-      - name: Catalog changes must cut a version
-        run: python3 scripts/check_release_type.py
-
-      # Proves the catalog compiles on every push. The artifact is not
-      # committed and not published here — only the release job on main
-      # publishes, because package.json has no meaningful version until
-      # semantic-release cuts one.
-      - name: Compile standards catalog
-        run: python3 scripts/compile_catalog.py
-
-      # The scripts' own tests: unit (urlopen replaced) and integration (real
-      # sockets on 127.0.0.1). Neither reaches the network; the live contract
-      # suite against the dev API is contract.yml.
-      - name: Unit tests
-        run: python3 -m unittest discover -s tests/unit -v
-
-      - name: Integration tests
-        run: python3 -m unittest discover -s tests/integration -v
-
-      # facts.json holds the figures this repo owns (service counts, ADRs,
-      # rules); `facts check` fails when it no longer matches facts.yaml.
-      - name: Install uv
-        uses: astral-sh/setup-uv@v7
-
-      - name: Facts are current
-        run: uvx --from miniapppolis-common-utils facts check
-
-  release:
-    name: Release
-    needs: [test, security]
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+  # The pipeline's stages ask for these, and GitHub checks a reusable
+  # workflow's permissions before any job's `if`; each stage is granted
+  # only its own.
+  pipeline:
     permissions:
       contents: write
       issues: write
       pull-requests: write
+      id-token: write
+      packages: write
+      statuses: write
+    uses: mini-app-polis/.github/.github/workflows/pipeline.yml@v3
+    with:
+      profile: catalog
+      # lint has the whole history and the tags, which the release-type
+      # check compares against: a change to what the catalog says must cut
+      # a version, or the publish after the release would be refused. The
+      # compile proves the catalog builds on every push; it is published
+      # only from the release tag, by the publish job.
+      lint-commands: |
+        uv run --no-project --with pyyaml python scripts/validate_catalog.py
+        uv run --no-project --with pyyaml python scripts/check_release_type.py
+        uv run --no-project --with pyyaml python scripts/compile_catalog.py
+        uvx --from miniapppolis-common-utils facts check
+      # The scripts' own tests: unit (urlopen replaced) and integration
+      # (real sockets on 127.0.0.1). Neither reaches the network.
+      unit-commands: uv run --no-project --with pyyaml python -m unittest discover -s tests/unit -v
+      integration-commands: uv run --no-project --with pyyaml python -m unittest discover -s tests/integration -v
+      # The publish's own contract (tests/contract) against the development
+      # API. Read-only: both posts are refused before the handler, so no
+      # version is stored. The suite reads the publisher machine's dev key
+      # from ECOSYSTEM_STANDARDS_API_KEY_DEV; the stage fills it from this
+      # repository's CONTRACT_SUITE_API_KEY secret.
+      contract-suite: repository
+      contract-commands: uv run --no-project --with pyyaml python -m unittest discover -s tests/contract -v
+      contract-key-env: ECOSYSTEM_STANDARDS_API_KEY_DEV
+      # SEC-005 does not list standards-repo in its applies_to.
+      sbom: false
+    # The promote App's credentials for the release, the evaluation key,
+    # the contract key and the errors channel's webhook, which the pipeline
+    # passes to its stages.
+    secrets: inherit
+
+  # The catalog's deploy. It is compiled from the release tag, so it
+  # declares the version release just cut, and posted to the production
+  # API; dev reads the catalog from production, since rule text is not
+  # environment-specific. A published version is immutable and re-posting
+  # it is answered as a no-op, so a re-run is safe.
+  publish:
+    needs: pipeline
+    if: needs.pipeline.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    concurrency:
+      group: publish-${{ github.repository }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
     steps:
+      # The whole history and the tags: the publisher refuses a version
+      # that is not the newest release tag.
       - uses: actions/checkout@v7
         with:
+          ref: v${{ needs.pipeline.outputs.version }}
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - uses: mini-app-polis/.github/.github/actions/setup-uv@v3
         with:
-          node-version: "22"
+          python-version: "3.14"
 
-      # VER-006: semantic-release and its plugins from the fleet's shared lockfile.
-      - name: Release
-        uses: mini-app-polis/.github/.github/actions/semantic-release@v3
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - name: Install PyYAML
-        run: pip install pyyaml
-
-      # After semantic-release, so the working tree holds the package.json it
-      # just bumped and the catalog compiles with the version being released.
-      # A run with no releasable commits publishes the version that is already
-      # stored, which the API accepts as a no-op — immutability makes the
-      # redundant post harmless rather than needing a condition here.
-      #
-      # The URL is a variable rather than a secret: it is the public address
-      # of a public API, and a secret would only make it harder to see which
-      # environment a run published to. Production only — dev reads the
-      # catalog from production, since rule text is not environment-specific.
+      # The URL is a variable rather than a secret: it is the public
+      # address of a public API, and a secret would only make it harder to
+      # see which environment a run published to.
       - name: Publish standards catalog
         env:
           KAIANO_API_BASE_URL: ${{ vars.KAIANO_API_BASE_URL }}
           ECOSYSTEM_STANDARDS_API_KEY: ${{ secrets.ECOSYSTEM_STANDARDS_API_KEY }}
-        run: python3 scripts/publish_catalog.py
+          UV_PYTHON: "3.14"
+        run: uv run --no-project --with pyyaml python scripts/publish_catalog.py
 
-  # A fleet sweep, not a single repository. Every repo's last result was
-  # graded against the catalog this release just replaced, so all of them
-  # are stale at once — and the checks that scope to no repository have
-  # nowhere else to run.
-  #
-  # needs: release is load-bearing. The catalog is published inside that
-  # job, so sweeping before it finishes would grade the fleet against the
-  # version being replaced.
-  evaluate:
-    needs: release
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+  # A fleet sweep, not a single repository. Every repository's last result
+  # was graded against the catalog this release just replaced, so all of
+  # them are stale at once, and the checks that scope to no repository have
+  # nowhere else to run. It needs publish: sweeping before the catalog is
+  # stored would grade the fleet against the version being replaced. The
+  # pipeline's own evaluations grade this repository alone.
+  evaluate-fleet:
+    needs: [pipeline, publish]
+    if: needs.publish.result == 'success'
     uses: mini-app-polis/.github/.github/workflows/evaluate.yml@v3
     with:
       scope: fleet

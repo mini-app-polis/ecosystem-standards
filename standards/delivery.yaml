@@ -1972,9 +1972,10 @@ standards:
     applies_to: [all]
     description: >
       A repository subscribes to the canonical pipeline rather than copying
-      its stages (ADR-0017). Its `ci.yml` has one job, `pipeline`, that
+      its stages (ADR-0017). Its `ci.yml` has a job, `pipeline`, that
       calls `pipeline.yml` in mini-app-polis/.github at the pipeline's
-      current major and passes the repository's profile and inputs. The
+      current major and passes the repository's profile and inputs. Any
+      other job in `ci.yml` is an extension that runs after it (CD-042). The
       current major is `current_major` in `pipeline.yaml` at the root of
       mini-app-polis/.github; this rule never names a number, so moving the
       fleet to a new major changes one file.
