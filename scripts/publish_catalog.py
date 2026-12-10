@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish the compiled catalog to the API. Run from the release job.
+"""Publish the compiled catalog to the API. Run after the release, from its tag.
 
 Compiles in-process rather than reading a `catalog.json` left by an earlier
 step. The artifact and the version have to agree, and the version only
@@ -7,9 +7,9 @@ exists after semantic-release has bumped `package.json` — a file compiled
 before that carries the previous version, and publishing it would silently
 attribute a release's rules to the release before it.
 
-**Runs after semantic-release, and only on `main`.** By then the working
-tree holds the bumped `package.json`, so compiling reads the version just
-cut.
+**Runs after semantic-release, and only on `main`.** CI's publish job
+checks out the release tag, whose `package.json` holds the bumped version,
+so compiling reads the version just cut.
 
 **A no-release run is a no-op, not a special case.** When there were no
 releasable commits, `package.json` is unchanged and the catalog it compiles

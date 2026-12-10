@@ -28,7 +28,7 @@ different content is refused, so a finding pinned to a version can always be
 read back against the rules it was actually graded on (EVAL-002).
 
 **The catalog address is always production.** Catalogs are published only from
-the release job on `main`, so the development API's store is empty. This is the
+`main`, after a release, so the development API's store is empty. This is the
 one address that must not resolve through the `KAIANO_API_BASE_URL` /
 `KAIANO_API_BASE_URL_DEV` pair: rule text is not environment-specific, and a dev
 service pointed at the dev API would get `no_catalog_published` and read it as
@@ -95,7 +95,7 @@ ecosystem-standards/
 │   ├── validate_catalog.py         ← every CI check; runnable by hand before pushing
 │   ├── check_release_type.py       ← a catalog change must cut a version
 │   ├── compile_catalog.py          ← emits the catalog (build artifact, never committed)
-│   └── publish_catalog.py          ← posts it, from the release job only
+│   └── publish_catalog.py          ← posts it, after a release on main only
 ├── tests/
 │   └── contract/                   ← publish contract suite, against the dev API
 ├── docs/
