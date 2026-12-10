@@ -69,7 +69,12 @@ jobs:
   # it is answered as a no-op, so a re-run is safe.
   publish:
     needs: pipeline
-    if: needs.pipeline.outputs.published == 'true'
+    # Main only, from a push: the release tag is cut there, and nothing else
+    # may post the catalog to production.
+    if: >-
+      github.ref == 'refs/heads/main'
+      && github.event_name == 'push'
+      && needs.pipeline.outputs.published == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: production
