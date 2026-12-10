@@ -10,7 +10,7 @@ standards:
     title: Repo version is managed by semantic-release
     status: requirement
     dimension: cd_readiness
-    severity: ERROR
+    severity: WARN
     applies_to: [standards-repo]
     description: >
       The standards repo version of record lives in package.json,
@@ -42,7 +42,7 @@ standards:
     title: No scattered version or date metadata
     status: requirement
     dimension: standards_currency
-    severity: ERROR
+    severity: WARN
     applies_to: [standards-repo]
     description: >
       Version and date metadata lives in exactly one place

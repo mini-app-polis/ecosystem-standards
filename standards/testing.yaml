@@ -47,7 +47,7 @@ standards:
     title: respx/httpx for HTTP mocking — no real external calls
     status: requirement
     dimension: testing_coverage
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog, api-service]
     description: >
       respx/httpx used for mocking HTTP calls in integration tests. No real external
@@ -132,7 +132,7 @@ standards:
     title: Mock verification required
     status: requirement
     dimension: testing_coverage
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog, api-service]
     description: >
       Every mock in a test must be verified with assert_called() or assert_called_once().
@@ -237,7 +237,7 @@ standards:
     title: Has unit tests
     status: requirement
     dimension: testing_coverage
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog, api-service, shared-library, react-app]
     description: >
       The repo has unit tests — tests of its logic in isolation, with no

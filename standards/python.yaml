@@ -82,7 +82,7 @@ standards:
     title: src layout required
     status: requirement
     dimension: structural_conformance
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog, api-service, shared-library]
     description: >
       All packages use src/<package_name>/ + tests/<package_name>/. No flat layouts.
@@ -96,7 +96,7 @@ standards:
     title: common-python-utils declared as dependency
     status: requirement
     dimension: structural_conformance
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog, api-service, shared-library]
     description: >
       Every Python service, cog and shared library declares
@@ -286,7 +286,7 @@ standards:
     title: SQLAlchemy async pattern required in FastAPI services
     status: requirement
     dimension: structural_conformance
-    severity: ERROR
+    severity: WARN
     applies_to: [api-service]
     description: >
       FastAPI services use SQLAlchemy's async engine and session — AsyncEngine,
@@ -309,7 +309,7 @@ standards:
     title: External-service interfaces separate communication failure from response error
     status: requirement
     dimension: structural_conformance
-    severity: ERROR
+    severity: WARN
     applies_to: [pipeline-cog, trigger-cog, api-service, shared-library]
     description: >
       Any interface to an external service — AWS, Google, Clerk,

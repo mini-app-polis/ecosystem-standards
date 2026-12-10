@@ -37,7 +37,7 @@ dimensions:
 # they do not appear on rule definitions in this repo.
 severities:
   CRITICAL: "System-level failure blocking further evaluation (e.g. flow crash, evaluator outage). Emission-only — not used on rule definitions."
-  ERROR: "PRINCIPLE or PATTERN violated. Requires remediation before next deploy."
+  ERROR: "Must stay out of production. A rule is ERROR only if shipping a violation to production would do harm: a security hole, data loss or exposure, a broken deploy, or an outage. Requires remediation before next deploy. A violated principle or pattern that does no such harm is WARN."
   WARN: "Current-state pattern in new code, or TARGET state not being progressed toward. Remediation recommended."
   INFO: "Observation worth noting. No action required but useful for monthly review."
   SUCCESS: "Clean-run completion finding emitted by pipeline cogs. Emission-only — not used on rule definitions."
@@ -221,7 +221,12 @@ schema:
       allowed_values: [ERROR, WARN, INFO]
       description: >
         Rule-level severity. Applied to findings when the rule is
-        violated. `CRITICAL` and `SUCCESS` are emission-only severities
+        violated. Use `ERROR` only when the violation must stay out of
+        production: shipping it would do harm (a security hole, data
+        loss or exposure, a broken deploy, or an outage). Consistency,
+        tooling, layout, documentation, test practice and evaluation
+        bookkeeping are `WARN` or `INFO`, however strongly they are
+        held. `CRITICAL` and `SUCCESS` are emission-only severities
         and never appear on rule definitions — see the top-level
         `severities:` block.
 
