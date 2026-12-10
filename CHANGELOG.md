@@ -1,3 +1,10 @@
+# [7.42.0](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.41.2...v7.42.0) (2026-12-10)
+
+
+### Features
+
+* **standards:** ERROR means it must stay out of production ([247b6aa](https://github.com/mini-app-polis/ecosystem-standards/commit/247b6aa36518a1a2d747931d3ff4d4c9b2926ba5))
+
 ## [7.41.2](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.41.1...v7.41.2) (2026-12-10)
 
 
