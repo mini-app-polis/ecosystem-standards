@@ -1684,8 +1684,11 @@ standards:
       `infra/` for anything else. Skip the repo when it declares no `.tf`
       file there. Otherwise fail unless some workflow under
       `.github/workflows/` runs `terraform fmt` and `terraform validate`,
-      or `ci.yml` passes a Terraform directory to the shared
-      `python-test.yml` (the `terraform-dir` input).
+      or `ci.yml` hands the Terraform to a shared workflow that checks it:
+      a `pipeline` job calling the canonical pipeline with the
+      `terraform-infra` profile or a `terraform-dir` input (its `lint`
+      stage runs both), or a job passing `terraform-dir` to the shared
+      `python-test.yml`.
     origin: >
       2026-09: three cogs gained an `infra/` directory within a week, and
       the first sign that a `.tf` file was malformed was a plan on a
@@ -2029,7 +2032,9 @@ standards:
       (3) Flag a file triggered on `push`, `pull_request` or
           `workflow_run` with any job that does not call a reusable
           workflow in mini-app-polis/.github (`uses:
-          mini-app-polis/.github/.github/workflows/...`).
+          mini-app-polis/.github/.github/workflows/...`, or, in
+          mini-app-polis/.github itself, `./.github/workflows/...`, as
+          CD-041 allows for `pipeline.yml`).
       Files triggered only on `schedule` or `workflow_dispatch` are not
       checked here; CD-043 covers any that deploy.
       Name the file and job flagged.
