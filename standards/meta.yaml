@@ -33,7 +33,9 @@ standards:
             `package.json`.
         (4) `.github/workflows/` contains a workflow that runs
             semantic-release on push to main, through the shared
-            release workflow or the semantic-release action (VER-006).
+            release workflow or the semantic-release action (VER-006),
+            or calls the canonical pipeline (CD-041), whose release stage
+            runs semantic-release with the repository's `.releaserc.json`.
       Flag if any of the four conditions fails.
 
   - id: META-002
