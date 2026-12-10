@@ -1,3 +1,10 @@
+## [7.41.2](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.41.1...v7.41.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **standards:** a pipeline caller meets CD-027 through its lint stage, and .github's local shared-workflow calls meet CD-042 ([72fb81b](https://github.com/mini-app-polis/ecosystem-standards/commit/72fb81b1d4d5020032945374284173cbd421cebc))
+
 ## [7.41.1](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.41.0...v7.41.1) (2026-12-10)
 
 
