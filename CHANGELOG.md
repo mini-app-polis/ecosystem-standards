@@ -1,3 +1,15 @@
+# [7.41.0](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.40.2...v7.41.0) (2026-12-10)
+
+
+### Bug Fixes
+
+* **standards:** CD-041 allows caller jobs that run after the pipeline ([b377d60](https://github.com/mini-app-polis/ecosystem-standards/commit/b377d60c5abbf2647f9a9aec5df4f45e60ff9bec))
+
+
+### Features
+
+* **ci:** call the canonical pipeline with the catalog profile and publish the catalog after it ([3b3ba78](https://github.com/mini-app-polis/ecosystem-standards/commit/3b3ba7894a9f7cb8fa96a5e1e3aca3f69d95289e))
+
 ## [7.40.2](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.40.1...v7.40.2) (2026-12-01)
 
 
