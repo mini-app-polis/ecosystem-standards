@@ -32,6 +32,8 @@ For the process of writing or superseding an ADR, see
 | ADR-0015 | Accepted  | [The Board Process — A Checked Review, a Complete Column, Work On Hold and Moves by Comment](ADR-0015-board-process.md) |
 | ADR-0016 | Accepted  | [Each Repository Publishes the Figures It Owns](ADR-0016-repositories-publish-their-figures.md) |
 | ADR-0017 | Accepted  | [The Canonical Pipeline Runs on GitHub Actions, From .github](ADR-0017-ci-cd-platform-github-actions.md) |
+| ADR-0018 | Accepted  | [Task Ids Name Their Category, Numbered Per Prefix, With Children Numbered Under Their Parent](ADR-0018-task-ids-by-category.md) |
+| ADR-0019 | Accepted  | [Pull Requests Are Reviewed Against Portable Coding Standards, by a Reviewer Built in .github](ADR-0019-pr-review-against-portable-coding-standards.md) |
 
 ---
 
@@ -224,6 +226,24 @@ reusable workflows in `.github`, versioned by semantic-release with a
 moving major tag, with unskippable controls from organization rulesets
 on the GitHub Team plan. GitLab needs Ultimate for enforced shared jobs;
 Dagger adds an engine without removing the platform underneath.
+
+**ADR-0018 — Task Ids Name Their Category.**
+A new task's id is `PREFIX-NNNNN`: a category prefix from the repositories
+its Where names, through a map in task-manager-cog's configuration (`UNK`
+when they span categories or name none), and a five-digit number per
+prefix. A compound task's children are `<parent id>-YY`. The source moves
+into the template's `Source:` line and the API's per-request log; the sweep
+decides person-only tasks by source. Existing ids are never renamed.
+
+**ADR-0019 — Pull Requests Are Reviewed Against Portable Coding Standards.**
+The owner's coding standards live in `coding-standards/`, with their own
+README and `CODE-` prefix, free of fleet terms by a CI test, compiled into
+the catalog. A reviewer built in `.github` on `claude-code-action` reviews
+agent pull requests (against their task, then the standards) and promote
+pull requests, advisory only, within about $0.50 a review and $10 a month.
+Bought reviewers cost about $1 a review at roughly 500 promotes a month.
+Standards are seeded once, then grown by a monthly harvest the owner
+approves rule by rule.
 
 ---
 
