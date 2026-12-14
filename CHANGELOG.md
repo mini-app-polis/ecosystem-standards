@@ -1,3 +1,13 @@
+# [7.43.0](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.42.0...v7.43.0) (2026-12-14)
+
+
+### Features
+
+* **coding-standards:** add portable coding-standards/ with CODE- rules, rule paths and a no-fleet-terms check ([a6f5272](https://github.com/mini-app-polis/ecosystem-standards/commit/a6f5272ff34afae05a358a3680153c2fdea2c464))
+* **coding-standards:** generate the reviewer instruction file from the coding standards and carry it in the catalog ([2bfc39f](https://github.com/mini-app-polis/ecosystem-standards/commit/2bfc39fb6207b4a594a9ffad63dba1a145cb5127))
+* **coding-standards:** seed the first thirteen portable coding standards ([ba68dde](https://github.com/mini-app-polis/ecosystem-standards/commit/ba68dde803087e8a921d3e28db7249ca236f7cbd))
+* **registry:** register music-history-cog, music-catalog-cog and deejaytools-worker-cog (ADR-0020) ([a926ac6](https://github.com/mini-app-polis/ecosystem-standards/commit/a926ac6a68f2347971f6954f499717cfa372f15b))
+
 # [7.42.0](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.41.2...v7.42.0) (2026-12-10)
 
 
