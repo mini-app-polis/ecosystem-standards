@@ -39,6 +39,12 @@ review rules can differ by path.
 every rule here, written out as instructions. It is generated from the rule
 files and never edited by hand; a change to a rule regenerates it.
 
+## Inbox and rejections
+
+- `inbox/` holds notes that are not rules yet, one Markdown file each.
+- `rejected.md` lists candidates that were not accepted, one bullet each
+  (title, then the reason), so they are not proposed again.
+
 ## How rules are added
 
 A rule is added only with my approval. Candidates come from reviewing
