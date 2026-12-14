@@ -21,6 +21,9 @@ facts:
   conformance_rules:
     description: Rules in the standards catalog, counted from its sources
     count: {file: standards/*.yaml, path: standards}
+  coding_standards:
+    description: Portable coding standards in coding-standards/, counted from their rule files
+    count: {file: coding-standards/*.yaml, path: standards}
   test_functions:
     description: Test functions in the test suites (def test_*, each parametrized function once)
     matches:

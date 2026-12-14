@@ -19,6 +19,7 @@ Pick the playbook that matches your change:
 | Change                                                       | Playbook                              |
 |--------------------------------------------------------------|---------------------------------------|
 | Add, edit, or retire a rule in `standards/*.yaml`            | `playbooks/new-standard.md`           |
+| or `coding-standards/*.yaml` (CODE; no fleet terms)          |                                       |
 | Write or supersede an ADR in `docs/decisions/`               | `playbooks/new-adr.md`                |
 | Edit `ecosystem.yaml`, `index.yaml` schema, types, traits,   | `playbooks/ecosystem-changes.md`      |
 | canonical enums, DoD checklists, or add a standards file     |                                       |
@@ -186,6 +187,8 @@ ecosystem-standards/
 │   ├── security.yaml               ← SEC
 │   ├── operations.yaml             ← OPS
 │   └── layout.yaml                 ← LAYOUT
+├── coding-standards/               ← CODE: portable coding standards (ADR-0019);
+│                                      no fleet terms inside (scripts/fleet_terms.py)
 ├── docs/
 │   ├── decisions/                  ← ADRs (ADR-NNNN-slug.md)
 │   │   └── README.md               ← ADR index
@@ -197,7 +200,7 @@ ecosystem-standards/
 │   ├── new-cog.md                  ← bootstrap a new cog
 │   └── pypi-package-publishing.md  ← publishing a Python package to PyPI
 ├── scripts/                        ← catalog validate, compile, publish,
-│                                      release-type check (run by CI)
+│                                      release-type and fleet-term checks (run by CI)
 ├── tests/
 │   └── contract/                   ← publish contract suite
 ├── evaluators/                     ← placeholder (.gitkeep)

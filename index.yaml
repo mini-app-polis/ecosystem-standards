@@ -2,8 +2,8 @@
 # Manifest file — agents fetch this first to discover available standards files.
 #
 # Consumers do not fetch this file directly. On release, CI compiles it and
-# every standards/*.yaml file into one catalog and publishes it to the API
-# (see README):
+# every standards/*.yaml and coding-standards/*.yaml file into one catalog
+# and publishes it to the API (see README):
 #   1. GET https://api.kaianolevine.com/v1/standards/catalog → the resolved catalog
 #   2. Pin its `version` as standards_version in evaluation output for auditability
 #
@@ -291,6 +291,18 @@ schema:
         precedence. When a rule in `modifies:` would fire, the
         evaluator first consults the modifier's check to determine
         the correct behavior.
+
+    paths:
+      required: false
+      type: list of strings
+      description: >
+        Files the rule applies to, as globs relative to the repo root
+        (`src/**/*.py`, `tests/**`). A finding is in scope only for a file
+        matching at least one of them, so a reviewer can apply different
+        rules by path. Absent means every file. Present, it is a non-empty
+        list of non-empty strings (CI rejects anything else). Narrows
+        within a repo; `applies_to` still says which repo types are in
+        scope at all. Carried in the compiled catalog only when given.
 
     description:
       required: true
@@ -921,3 +933,11 @@ files:
     domain: layout
     description: The written layout of a repository's top level, and drift from it.
     rule_prefix: LAYOUT
+
+  # The owner's portable coding standards (ADR-0019): a folder of their own,
+  # free of fleet terms (scripts/fleet_terms.py), compiled in beside the
+  # fleet's rules. CODE is declared for no file outside coding-standards/.
+  - file: coding-standards/general.yaml
+    domain: coding
+    description: Portable coding standards — the criteria and styles the owner reviews code against, whatever the codebase or language.
+    rule_prefix: CODE

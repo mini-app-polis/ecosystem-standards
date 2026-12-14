@@ -18,6 +18,10 @@ Two things are resolved at build time rather than at evaluation time:
       Taken from the rule's file entry in ``index.yaml``, so a rule knows
       its own domain without the consumer reconstructing it from a path.
 
+  ``reviewer_instructions``
+      The coding standards written out as a reviewer's instructions, the
+      same text as coding-standards/REVIEWER.md.
+
 Rules with ``checkable: false`` ARE included, carrying the flag. They were
 filtered out at fetch previously, which made them invisible rather than
 visibly unverified — ``index.yaml`` states that gap rules "emit an INFO
@@ -51,11 +55,13 @@ from catalog_sources import (
     rel,
     standards_files,
 )
+from generate_reviewer_instructions import coding_rules, render
 
 #: Rule fields carried through to the compiled catalog, in output order.
 #: Provenance fields (``origin``, ``decision``, ``supersedes``) are carried
 #: only when present — they are documentation for whoever investigates a
-#: finding, and absent on most rules.
+#: finding, and absent on most rules. ``paths`` is carried only when present
+#: too: absent means the rule applies to every path.
 _RULE_FIELDS: tuple[str, ...] = (
     "title",
     "status",
@@ -66,6 +72,7 @@ _RULE_FIELDS: tuple[str, ...] = (
     "check_notes",
     "applies_to",
     "modifies",
+    "paths",
     "origin",
     "decision",
     "supersedes",
@@ -149,6 +156,10 @@ def compile_catalog() -> dict[str, Any]:
                 if rule.get(field):
                     entry[field] = rule[field]
                 continue
+            if field == "paths":
+                if "paths" in rule:
+                    entry[field] = [str(x) for x in rule["paths"]]
+                continue
             if field == "applies_to":
                 entry[field] = _normalize_applies_to(rule)
                 continue
@@ -176,6 +187,10 @@ def compile_catalog() -> dict[str, Any]:
     schema = index.get("schema") or {}
     catalog["schema"] = {b: schema[b] for b in _SCHEMA_BLOCKS if b in schema}
     catalog["rules"] = rules
+    # The instructions a pull request reviewer reads (ADR-0019), generated
+    # from the coding standards as coding-standards/REVIEWER.md is, so a
+    # whole-repository pass reads the same text.
+    catalog["reviewer_instructions"] = render(coding_rules())
     return catalog
 
 

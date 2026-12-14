@@ -34,6 +34,7 @@ For the process of writing or superseding an ADR, see
 | ADR-0017 | Accepted  | [The Canonical Pipeline Runs on GitHub Actions, From .github](ADR-0017-ci-cd-platform-github-actions.md) |
 | ADR-0018 | Accepted  | [Task Ids Name Their Category, Numbered Per Prefix, With Children Numbered Under Their Parent](ADR-0018-task-ids-by-category.md) |
 | ADR-0019 | Accepted  | [Pull Requests Are Reviewed Against Portable Coding Standards, by a Reviewer Built in .github](ADR-0019-pr-review-against-portable-coding-standards.md) |
+| ADR-0020 | Accepted  | [deejay-cog Splits Into music-history-cog and music-catalog-cog, and api-deejaytools' Heavy Jobs Move to deejaytools-worker-cog](ADR-0020-deejay-cog-split-and-deejaytools-worker.md) |
 
 ---
 
@@ -238,12 +239,30 @@ decides person-only tasks by source. Existing ids are never renamed.
 **ADR-0019 — Pull Requests Are Reviewed Against Portable Coding Standards.**
 The owner's coding standards live in `coding-standards/`, with their own
 README and `CODE-` prefix, free of fleet terms by a CI test, compiled into
-the catalog. A reviewer built in `.github` on `claude-code-action` reviews
-agent pull requests (against their task, then the standards) and promote
-pull requests, advisory only, within about $0.50 a review and $10 a month.
-Bought reviewers cost about $1 a review at roughly 500 promotes a month.
-Standards are seeded once, then grown by a monthly harvest the owner
-approves rule by rule.
+the catalog. A reviewer built in `.github` gives agent pull requests
+(against their task, then the standards) and promote pull requests every
+feature of a bought reviewer — summary, inline comments, one-click
+suggestions, incremental re-review, chat and fix commands, learning through
+`remember:` replies — advisory only. Each review is one capped model call,
+small model for promotes, the standards cached; dependency-, docs- and
+generated-only promotes are skipped free; chat and commands run an agent only
+when asked. Bought reviewers cost about $1 a review at roughly 340 code
+promotes a month. Standards are seeded once, then grown by a monthly harvest
+the owner approves rule by rule.
+
+**ADR-0020 — deejay-cog Splits; api-deejaytools' Heavy Jobs Move to deejaytools-worker-cog.**
+deejay-cog and deejaytools stay separate products, sharing overlapping logic
+through common-python-utils. deejay-cog splits along its existing seam into
+music-history-cog (set history, the `deejay` function) and music-catalog-cog
+(the library: `deejay-library`, `deejay-intake`, `deejay-fingerprint`), each with its own repository,
+pipeline, Doppler project and machine key; a new cog takes a function over by
+infra pointing its deploy role at the new repository, so nothing stops or runs
+twice. Anything heavy leaves api-deejaytools (song builds, Drive jobs, song
+lengths, audio checks, waveforms, the deleted-event folder sweep) for
+deejaytools-worker-cog on Lambda behind its own queue, which reaches the jobs only through
+the API as a named machine; the in-process scheduler keeps session statuses,
+queue fills and the light database-only steps. Each job type moves on its
+own switch, flipped only when no event is running.
 
 ---
 
