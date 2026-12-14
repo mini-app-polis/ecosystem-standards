@@ -1,6 +1,8 @@
 """Shared loading of the catalog's source files.
 
-Both the validator and the compiler read the same five files. Keeping the
+Both the validator and the compiler read the same sources: the manifest,
+the definitions of done, the registry, package.json, and every rule file in
+``standards/`` and ``coding-standards/``. Keeping the
 loading in one place means the two cannot disagree about what the catalog
 *is* — a validator that passed over a file the compiler then shipped would
 be worse than no validator.
@@ -24,6 +26,11 @@ DOD_PATH = REPO_ROOT / "definitions-of-done.yaml"
 ECOSYSTEM_PATH = REPO_ROOT / "ecosystem.yaml"
 PACKAGE_JSON_PATH = REPO_ROOT / "package.json"
 STANDARDS_DIR = REPO_ROOT / "standards"
+
+#: The owner's portable coding standards (ADR-0019). Compiled in beside the
+#: fleet's rules; kept free of fleet terms (scripts/fleet_terms.py) so the
+#: folder can be copied out on its own.
+CODING_STANDARDS_DIR = REPO_ROOT / "coding-standards"
 
 
 def load_yaml(path: Path) -> dict[str, Any]:
@@ -60,8 +67,15 @@ def load_package_json() -> dict[str, Any]:
 
 
 def standards_files() -> list[Path]:
-    """Every rule file, sorted, so output ordering is stable across runs."""
-    return sorted(STANDARDS_DIR.glob("*.yaml"))
+    """Every rule file, sorted, so output ordering is stable across runs.
+
+    The fleet's rules in ``standards/`` first, then the portable coding
+    standards in ``coding-standards/``. Only each directory's top-level
+    ``*.yaml`` files are rule files.
+    """
+    return sorted(STANDARDS_DIR.glob("*.yaml")) + sorted(
+        CODING_STANDARDS_DIR.glob("*.yaml")
+    )
 
 
 def rel(path: Path) -> str:

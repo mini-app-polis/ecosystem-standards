@@ -3,7 +3,7 @@
 
 The catalog's identity is the version in ``package.json``, which
 semantic-release bumps only for ``feat:`` and ``fix:``. Its *content*
-comes from ``index.yaml`` and ``standards/*.yaml``. A commit type that
+comes from ``index.yaml``, ``standards/*.yaml`` and ``coding-standards/*.yaml``. A commit type that
 cuts no release can therefore change what the catalog says while leaving
 it claiming to be the version already published — and a published version
 is immutable, so the release job's publish is refused.
@@ -19,7 +19,8 @@ convention. "Rewrite a rule's ``check_notes`` to say what its checker
 actually does" reads like documentation — the prose is about the rule
 rather than changing it. But ``check_notes`` is a compiled field, so the
 catalog changes, so the version must. Anything under ``standards/`` or in
-``index.yaml`` is catalog content whatever the commit message is about.
+``index.yaml`` is catalog content whatever the commit message is about, and so is a rule
+file in ``coding-standards/``.
 
 Exit codes: 0 clean, 1 content changed with no releasable commit,
 2 git could not answer (never fails the build on that alone).
@@ -38,6 +39,18 @@ from catalog_sources import REPO_ROOT
 
 #: Paths whose content is compiled into the published catalog.
 _CATALOG_PATHS = ("index.yaml", "standards/")
+
+#: The portable coding standards' rule files are catalog content too; the
+#: rest of that folder (its README, its inbox) is not compiled.
+_CODING_STANDARDS = "coding-standards/"
+
+
+def is_catalog_content(path: str) -> bool:
+    """Whether a repo-relative path is compiled into the catalog."""
+    if path.startswith(_CATALOG_PATHS):
+        return True
+    rest = path[len(_CODING_STANDARDS):] if path.startswith(_CODING_STANDARDS) else ""
+    return bool(rest) and "/" not in rest and rest.endswith(".yaml")
 
 #: Conventional-commit types the angular preset turns into a release.
 #: ``perf`` is included because the preset cuts a patch for it, even
@@ -81,7 +94,7 @@ def catalog_files_changed(since: str) -> list[str]:
     return [
         path
         for path in (line.strip() for line in output.splitlines())
-        if path.startswith(_CATALOG_PATHS)
+        if is_catalog_content(path)
     ]
 
 
@@ -131,8 +144,8 @@ def main() -> int:
         f"them changes what the catalog says. A published version is "
         f"immutable, so the release job would be refused — after tagging.\n\n"
         f"  Use fix: (or feat:) for the commit that changes them. A docs: or "
-        f"chore: commit is right only when nothing under standards/ or in "
-        f"index.yaml is touched, whatever the prose is about: check_notes and "
+        f"chore: commit is right only when nothing under standards/, no "
+        f"coding-standards/*.yaml and nothing in index.yaml is touched, whatever the prose is about: check_notes and "
         f"the statuses block are rule content, not commentary.",
         file=sys.stderr,
     )

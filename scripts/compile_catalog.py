@@ -55,7 +55,8 @@ from catalog_sources import (
 #: Rule fields carried through to the compiled catalog, in output order.
 #: Provenance fields (``origin``, ``decision``, ``supersedes``) are carried
 #: only when present — they are documentation for whoever investigates a
-#: finding, and absent on most rules.
+#: finding, and absent on most rules. ``paths`` is carried only when present
+#: too: absent means the rule applies to every path.
 _RULE_FIELDS: tuple[str, ...] = (
     "title",
     "status",
@@ -66,6 +67,7 @@ _RULE_FIELDS: tuple[str, ...] = (
     "check_notes",
     "applies_to",
     "modifies",
+    "paths",
     "origin",
     "decision",
     "supersedes",
@@ -148,6 +150,10 @@ def compile_catalog() -> dict[str, Any]:
             if field in ("origin", "decision", "supersedes"):
                 if rule.get(field):
                     entry[field] = rule[field]
+                continue
+            if field == "paths":
+                if "paths" in rule:
+                    entry[field] = [str(x) for x in rule["paths"]]
                 continue
             if field == "applies_to":
                 entry[field] = _normalize_applies_to(rule)

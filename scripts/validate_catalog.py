@@ -26,6 +26,11 @@ Enforces:
     walk is not enforced anywhere; author discipline per
     playbooks/new-standard.md Step 4 is the primary control
   - ``modifies:`` points at rule IDs that exist
+  - ``paths:``, where a rule gives it, is a non-empty list of non-empty
+    glob strings
+  - a rule prefix declared for a ``coding-standards/`` file is declared for
+    no file outside it, so the portable standards' IDs cannot collide with
+    the fleet's
   - a checkable rule does not declare ``applies_to: []`` — an explicitly
     empty scope that no consumer honours as written
   - the exemption schema in ``schema.evaluator_yaml.exemptions.fields``
@@ -44,6 +49,7 @@ from __future__ import annotations
 import re
 import sys
 
+import catalog_sources
 from catalog_sources import (
     ECOSYSTEM_PATH,
     REPO_ROOT,
@@ -197,6 +203,15 @@ def check_rules(index: dict, errors: Errors) -> list[str]:
         for target in rule.get("modifies") or []:
             modifies_refs.append((rule_id, str(target)))
 
+        # `paths:` narrows a rule to the files it applies to. Absent means
+        # every path; present must name at least one glob, or the rule
+        # applies nowhere and nothing says so.
+        if "paths" in rule and not _is_glob_list(rule["paths"]):
+            errors.add(
+                f"{rule_id}: 'paths' must be a non-empty list of non-empty "
+                f"glob strings"
+            )
+
         # META-005 — the dispatch marker.
         if rule.get("checkable") is True:
             notes = rule.get("check_notes") or ""
@@ -229,6 +244,34 @@ def check_rules(index: dict, errors: Errors) -> list[str]:
         errors.add(f"Duplicate rule IDs: {duplicates}")
 
     return seen_ids
+
+
+def _is_glob_list(value: object) -> bool:
+    """A non-empty list of non-empty strings."""
+    return (
+        isinstance(value, list)
+        and bool(value)
+        and all(isinstance(v, str) and v.strip() for v in value)
+    )
+
+
+def check_prefix_separation(index: dict, errors: Errors) -> None:
+    """Prefixes of the portable coding standards are theirs alone.
+
+    A ``coding-standards/`` rule ID must read as the owner's standard, not
+    the fleet's, and an ID shared with a fleet file would make the two
+    indistinguishable in findings.
+    """
+    inside = rel(catalog_sources.CODING_STANDARDS_DIR) + "/"
+    coding: set[str] = set()
+    fleet: set[str] = set()
+    for path, prefixes in _prefixes_by_file(index).items():
+        (coding if path.startswith(inside) else fleet).update(prefixes)
+    for prefix in sorted(coding & fleet):
+        errors.add(
+            f"rule prefix '{prefix}' is declared both for {inside} and for a "
+            f"file outside it"
+        )
 
 
 def check_file_level_meta_002(errors: Errors) -> None:
@@ -357,6 +400,7 @@ def main() -> int:
         print(f"FATAL: {exc}")
         return 2
 
+    check_prefix_separation(index, errors)
     check_file_level_meta_002(errors)
     check_services(ecosystem, dod, errors)
     check_exemptions(index, rule_ids, errors)

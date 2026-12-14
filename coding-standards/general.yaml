@@ -1,0 +1,5 @@
+# Portable coding standards: general rules, whatever the language.
+#
+# Rule IDs are CODE-NNN and are never reused. See README.md in this folder
+# for the fields a rule carries.
+standards: []

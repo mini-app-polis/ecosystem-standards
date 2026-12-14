@@ -90,10 +90,14 @@ ecosystem-standards/
 │   ├── security.yaml               ← SEC — secret scanning, supply chain, vulnerability response
 │   ├── operations.yaml             ← OPS — objectives, recovery, retention, rotation
 │   └── layout.yaml                 ← LAYOUT — a repo's top-level layout, and drift from it
+├── coding-standards/               ← CODE — the owner's portable coding standards (ADR-0019);
+│   ├── README.md                   ←   no fleet terms inside, so the folder can be copied out
+│   └── general.yaml                ←   compiled into the catalog beside standards/
 ├── scripts/                        ← catalog tooling (PyYAML only; stdlib otherwise)
 │   ├── catalog_sources.py          ← shared loading, so validator and compiler agree
 │   ├── validate_catalog.py         ← every CI check; runnable by hand before pushing
 │   ├── check_release_type.py       ← a catalog change must cut a version
+│   ├── fleet_terms.py              ← keeps fleet terms out of coding-standards/
 │   ├── compile_catalog.py          ← emits the catalog (build artifact, never committed)
 │   └── publish_catalog.py          ← posts it, after a release on main only
 ├── tests/
