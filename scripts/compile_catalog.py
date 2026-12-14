@@ -18,6 +18,10 @@ Two things are resolved at build time rather than at evaluation time:
       Taken from the rule's file entry in ``index.yaml``, so a rule knows
       its own domain without the consumer reconstructing it from a path.
 
+  ``reviewer_instructions``
+      The coding standards written out as a reviewer's instructions, the
+      same text as coding-standards/REVIEWER.md.
+
 Rules with ``checkable: false`` ARE included, carrying the flag. They were
 filtered out at fetch previously, which made them invisible rather than
 visibly unverified — ``index.yaml`` states that gap rules "emit an INFO
@@ -51,6 +55,7 @@ from catalog_sources import (
     rel,
     standards_files,
 )
+from generate_reviewer_instructions import coding_rules, render
 
 #: Rule fields carried through to the compiled catalog, in output order.
 #: Provenance fields (``origin``, ``decision``, ``supersedes``) are carried
@@ -182,6 +187,10 @@ def compile_catalog() -> dict[str, Any]:
     schema = index.get("schema") or {}
     catalog["schema"] = {b: schema[b] for b in _SCHEMA_BLOCKS if b in schema}
     catalog["rules"] = rules
+    # The instructions a pull request reviewer reads (ADR-0019), generated
+    # from the coding standards as coding-standards/REVIEWER.md is, so a
+    # whole-repository pass reads the same text.
+    catalog["reviewer_instructions"] = render(coding_rules())
     return catalog
 
 

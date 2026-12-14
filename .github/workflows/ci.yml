@@ -42,6 +42,7 @@ jobs:
         uv run --no-project --with pyyaml python scripts/validate_catalog.py
         uv run --no-project --with pyyaml python scripts/check_release_type.py
         uv run --no-project --with pyyaml python scripts/compile_catalog.py
+        uv run --no-project --with pyyaml python scripts/generate_reviewer_instructions.py --check
         uvx --from miniapppolis-common-utils facts check
       # The scripts' own tests: unit (urlopen replaced) and integration
       # (real sockets on 127.0.0.1). Neither reaches the network.

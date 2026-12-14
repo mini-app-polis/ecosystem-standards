@@ -33,6 +33,12 @@ rule carries:
 A rule with `paths` applies only to files matching at least one of them, so
 review rules can differ by path.
 
+## Reviewer instructions
+
+`REVIEWER.md` in this folder is the instruction file a code reviewer reads:
+every rule here, written out as instructions. It is generated from the rule
+files and never edited by hand; a change to a rule regenerates it.
+
 ## How rules are added
 
 A rule is added only with my approval. Candidates come from reviewing
