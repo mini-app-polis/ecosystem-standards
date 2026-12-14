@@ -24,6 +24,44 @@ services:
     into PostgreSQL via api-kaianolevine-com.
 
     '
+- id: music-history-cog
+  type: pipeline-cog
+  status: development
+  dod_type: new_cog
+  language: python
+  cog_subtype: pipeline
+  host: aws-lambda
+  description: 'Set history, split from deejay-cog (ADR-0020): processes DJ set
+    files and VirtualDJ live history into api-kaianolevine-com and keeps the set
+    playlists in step. Takes over deejay-cog''s set-history function.
+
+    '
+- id: music-catalog-cog
+  type: pipeline-cog
+  status: development
+  dod_type: new_cog
+  language: python
+  cog_subtype: pipeline
+  host: aws-lambda
+  description: 'The owner''s music library, split from deejay-cog (ADR-0020):
+    new-music intake, retagging, the library jobs and reconcile against the
+    catalog in api-kaianolevine-com, and fingerprinting. Takes over deejay-cog''s
+    library, intake and fingerprint functions.
+
+    '
+- id: deejaytools-worker-cog
+  type: pipeline-cog
+  status: development
+  dod_type: new_cog
+  language: python
+  cog_subtype: pipeline
+  host: aws-lambda
+  description: 'api-deejaytools'' heavy background jobs (ADR-0020): song builds,
+    Drive jobs, song lengths, audio checks and waveforms. Claims each job and
+    reports its result through api-deejaytools as a named machine; never reaches
+    the deejaytools database directly.
+
+    '
 - id: evaluator-cog
   type: pipeline-cog
   status: active

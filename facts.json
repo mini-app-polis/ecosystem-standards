@@ -2,10 +2,10 @@
   "repo": "ecosystem-standards",
   "facts": {
     "services_total": {
-      "value": 21,
+      "value": 24,
       "description": "Services in the ecosystem registry",
       "source": "count: ecosystem.yaml services",
-      "as_of": "2026-11-04"
+      "as_of": "2026-12-14"
     },
     "services_active": {
       "value": 21,
@@ -14,15 +14,15 @@
       "as_of": "2026-11-04"
     },
     "pipeline_cogs": {
-      "value": 8,
+      "value": 11,
       "description": "Pipeline cogs in the ecosystem registry",
       "source": "count: ecosystem.yaml services where type=pipeline-cog",
-      "as_of": "2026-11-04"
+      "as_of": "2026-12-14"
     },
     "services_by_host": {
       "value": {
         "aws": 1,
-        "aws-lambda": 7,
+        "aws-lambda": 10,
         "cloudflare-pages": 5,
         "github": 2,
         "railway": 4,
@@ -30,7 +30,7 @@
       },
       "description": "Services in the ecosystem registry, by where they run",
       "source": "count: ecosystem.yaml services by host",
-      "as_of": "2026-11-04"
+      "as_of": "2026-12-14"
     },
     "adrs": {
       "value": 20,
