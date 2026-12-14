@@ -238,12 +238,16 @@ decides person-only tasks by source. Existing ids are never renamed.
 **ADR-0019 — Pull Requests Are Reviewed Against Portable Coding Standards.**
 The owner's coding standards live in `coding-standards/`, with their own
 README and `CODE-` prefix, free of fleet terms by a CI test, compiled into
-the catalog. A reviewer built in `.github` on `claude-code-action` reviews
-agent pull requests (against their task, then the standards) and promote
-pull requests, advisory only, within about $0.50 a review and $10 a month.
-Bought reviewers cost about $1 a review at roughly 500 promotes a month.
-Standards are seeded once, then grown by a monthly harvest the owner
-approves rule by rule.
+the catalog. A reviewer built in `.github` gives agent pull requests
+(against their task, then the standards) and promote pull requests every
+feature of a bought reviewer — summary, inline comments, one-click
+suggestions, incremental re-review, chat and fix commands, learning through
+`remember:` replies — advisory only. Each review is one capped model call,
+small model for promotes, the standards cached; dependency-, docs- and
+generated-only promotes are skipped free; chat and commands run an agent only
+when asked. Bought reviewers cost about $1 a review at roughly 340 code
+promotes a month. Standards are seeded once, then grown by a monthly harvest
+the owner approves rule by rule.
 
 ---
 
