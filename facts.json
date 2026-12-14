@@ -44,6 +44,12 @@
       "source": "count: standards/*.yaml standards",
       "as_of": "2026-11-17"
     },
+    "coding_standards": {
+      "value": 13,
+      "description": "Portable coding standards in coding-standards/, counted from their rule files",
+      "source": "count: coding-standards/*.yaml standards",
+      "as_of": "2026-12-14"
+    },
     "test_functions": {
       "value": 47,
       "description": "Test functions in the test suites (def test_*, each parametrized function once)",
