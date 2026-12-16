@@ -114,9 +114,9 @@ How to check: LLM CHECK. In added interface markup, flag a link that stands alon
 - Severity: INFO (convention)
 - Applies to: every file
 
-When the system refuses a request because something else has to happen first (remove the old item, replace the taken slot), it lets the user do that from where they are, with a confirmation, instead of only explaining what to do elsewhere.
+When the system refuses a request because something else has to happen first (remove the old item, replace the taken slot), it lets the user do that from where they are, with a confirmation, instead of only explaining what to do elsewhere. Both halves take part. The server's refusal carries enough structured detail for a client to offer the fix: what is in the way (its type and id), whether the caller may act on it, and which action resolves it; and that action can be taken safely, ideally in one atomic request (replace, rather than remove then add). The client confirms before acting and names exactly what will change. Example: adding an item to a slot that already holds one the caller owns is refused with the holder's id and "replace" as the action; the client asks "Replace <old item> with <new item>?" and, on yes, sends one replace request. Exceptions, which stay a plain refusal: the corrective action is not the caller's to take (the blocking item belongs to someone else), or it cannot be undone and has no confirmation step.
 
-How to check: LLM CHECK. In added user-facing refusal paths (validation errors, conflict responses shown to a user), flag a refusal whose message tells the user to take a specific corrective action elsewhere when the same screen or response could offer that action with a confirmation.
+How to check: LLM CHECK. In added user-facing refusal paths (validation errors, conflict responses shown to a user), flag a refusal whose message tells the user to take a specific corrective action elsewhere when the same screen or response could offer that action with a confirmation. On the server side, flag such a refusal that names the corrective action only in prose, without the structured detail a client needs to offer it. Do not flag a refusal where the action is not the caller's to take, or cannot be undone and has no confirmation step.
 
 ### CODE-013 — A change stays within its stated scope
 
