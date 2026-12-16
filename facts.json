@@ -8,10 +8,10 @@
       "as_of": "2026-12-14"
     },
     "services_active": {
-      "value": 21,
+      "value": 20,
       "description": "Active services in the ecosystem registry",
       "source": "count: ecosystem.yaml services where status=active",
-      "as_of": "2026-11-04"
+      "as_of": "2026-12-16"
     },
     "pipeline_cogs": {
       "value": 11,

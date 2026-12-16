@@ -15,13 +15,14 @@ services:
     '
 - id: deejay-cog
   type: pipeline-cog
-  status: active
+  status: archived
   dod_type: new_cog
   language: python
   cog_subtype: pipeline
   host: aws-lambda
-  description: 'DJ set CSV processor. Normalizes, validates, and ingests DJ set data
-    into PostgreSQL via api-kaianolevine-com.
+  description: 'Archived, its repository read-only: split into music-history-cog
+    and music-catalog-cog (ADR-0020), which run its functions. Not evaluated, so
+    no signal opens an Issue there.
 
     '
 - id: music-history-cog
