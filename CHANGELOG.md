@@ -1,3 +1,10 @@
+# [7.44.0](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.43.1...v7.44.0) (2026-12-16)
+
+
+### Features
+
+* **coding-standards:** a fixable refusal carries what a client needs to offer the fix ([bd33bdd](https://github.com/mini-app-polis/ecosystem-standards/commit/bd33bddd1f2a482a0c37d4d73e3cb2aee6cae15c))
+
 ## [7.43.1](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.43.0...v7.43.1) (2026-12-16)
 
 
