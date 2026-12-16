@@ -1,3 +1,10 @@
+## [7.43.1](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.43.0...v7.43.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **ecosystem:** mark deejay-cog archived so it is no longer evaluated ([34885de](https://github.com/mini-app-polis/ecosystem-standards/commit/34885de26dc75f870d7b4fd6f3006388fdc7419e))
+
 # [7.43.0](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.42.0...v7.43.0) (2026-12-14)
 
 
