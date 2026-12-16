@@ -321,6 +321,14 @@ services:
     Tailwind + shadcn/ui. Talks to api-deejaytools and owns its live contract suite.
 
     '
+- id: website-astro-landing
+  type: static-site
+  status: active
+  dod_type: new_frontend_site
+  language: astro
+  host: cloudflare-pages
+  description: "The kaianolevine.com landing page: one page pointing to the software\
+    \ and West Coast Swing sites. Calls no API.\n"
 - id: website-astro-software
   type: static-site
   status: active

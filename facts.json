@@ -2,13 +2,13 @@
   "repo": "ecosystem-standards",
   "facts": {
     "services_total": {
-      "value": 24,
+      "value": 25,
       "description": "Services in the ecosystem registry",
       "source": "count: ecosystem.yaml services",
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-16"
     },
     "services_active": {
-      "value": 20,
+      "value": 21,
       "description": "Active services in the ecosystem registry",
       "source": "count: ecosystem.yaml services where status=active",
       "as_of": "2026-12-16"
@@ -23,14 +23,14 @@
       "value": {
         "aws": 1,
         "aws-lambda": 10,
-        "cloudflare-pages": 5,
+        "cloudflare-pages": 6,
         "github": 2,
         "railway": 4,
         "unset": 2
       },
       "description": "Services in the ecosystem registry, by where they run",
       "source": "count: ecosystem.yaml services by host",
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-16"
     },
     "adrs": {
       "value": 20,
