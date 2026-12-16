@@ -1,3 +1,10 @@
+## [7.44.1](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.44.0...v7.44.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* register website-astro-landing in ecosystem.yaml ([d460bb2](https://github.com/mini-app-polis/ecosystem-standards/commit/d460bb20a3054cbc675d77c0ba67154e46c800ed))
+
 # [7.44.0](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.43.1...v7.44.0) (2026-12-16)
 
 
