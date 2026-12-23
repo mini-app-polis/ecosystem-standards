@@ -33,10 +33,10 @@
       "as_of": "2026-12-23"
     },
     "adrs": {
-      "value": 20,
+      "value": 21,
       "description": "Architecture decision records",
       "source": "files: docs/decisions/ADR-*.md",
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-23"
     },
     "conformance_rules": {
       "value": 188,

@@ -35,6 +35,7 @@ For the process of writing or superseding an ADR, see
 | ADR-0018 | Accepted  | [Task Ids Name Their Category, Numbered Per Prefix, With Children Numbered Under Their Parent](ADR-0018-task-ids-by-category.md) |
 | ADR-0019 | Accepted  | [Pull Requests Are Reviewed Against Portable Coding Standards, by a Reviewer Built in .github](ADR-0019-pr-review-against-portable-coding-standards.md) |
 | ADR-0020 | Accepted  | [deejay-cog Splits Into music-history-cog and music-catalog-cog, and api-deejaytools' Heavy Jobs Move to deejaytools-worker-cog](ADR-0020-deejay-cog-split-and-deejaytools-worker.md) |
+| ADR-0021 | Accepted  | [The Existing Code Is Reviewed on a Schedule, Against Each System's Goal, and a Person Decides What Becomes Work](ADR-0021-scheduled-codebase-reviews.md) |
 
 ---
 
@@ -263,6 +264,13 @@ deejaytools-worker-cog on Lambda behind its own queue, which reaches the jobs on
 the API as a named machine; the in-process scheduler keeps session statuses,
 queue fills and the light database-only steps. Each job type moves on its
 own switch, flipped only when no event is running.
+
+**ADR-0021 — Scheduled codebase reviews.**
+A read-only job in `.github` reviews a few repositories a month, and the
+ecosystem once per cycle, against the goals in `ecosystem.yaml`. Each review
+files one task; a working session with the owner decides what becomes work.
+Capped by budget, measured against enterprise practice, and results stay off
+public logs.
 
 ---
 
