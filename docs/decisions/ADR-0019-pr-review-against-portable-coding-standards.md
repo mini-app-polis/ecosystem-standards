@@ -1,7 +1,8 @@
 # ADR-0019: Pull Requests Are Reviewed Against Portable Coding Standards, by a Reviewer Built in .github
 
 **Date:** 2026-12-12 (revised 2026-12-14: the reviewer matches a bought
-reviewer's features, at the lowest cost per review)
+reviewer's features, at the lowest cost per review; revised 2026-12-23: every
+finding is answered in the review run, and an open one holds the promote)
 **Status:** Accepted
 **Repo:** ecosystem-standards
 **Depends on:** ADR-0012, ADR-0015, ADR-0017
@@ -69,10 +70,12 @@ documentation; 342 carried code. Of those, 284 carried a single change.
 
 **The owner's coding standards live in a portable subdirectory of this
 repository, compiled into the catalog. A reviewer built in `.github` gives
-every feature of a bought reviewer to agent pull requests and promote pull
-requests, advisory only: each review is one model call, with the cheapest
+every feature of a bought reviewer to promote pull requests, and every
+finding is fixed, accepted with a reason or left to the owner before the
+promote merges: each review is one model call, with the cheapest
 model that fits the pull request and the standards as a cached prefix; chat
-and fix commands run an agent only when the owner asks. Standards are seeded
+commands run an agent only when the owner asks, and one more capped run
+answers the findings of a review that has any. Standards are seeded
 once from the fleet's code and the owner's working history, then grown by a
 harvest the owner approves rule by rule.**
 
@@ -126,26 +129,24 @@ request.
   directly: one call per review, returning structured findings, not an
   agent loop. No new infrastructure beyond GitHub Actions and the existing
   API.
-- **Which pull requests:** agent pull requests (drafts into `dev`) and
-  promote pull requests (`dev` to `main`). No pull requests are added for
-  direct pushes to `dev`. Others are not reviewed.
+- **Which pull requests:** promote pull requests (`dev` to `main`), the one
+  gate for all work, an agent's and a working session's alike. Others are
+  not reviewed.
 - **Free filters first.** A deterministic filter skips, with no model call, a
   promote whose changes are only dependency updates, documentation or
   generated files (lockfiles, `facts.json`, release files), and posts a
   one-line note saying so.
 - **What a review posts**, as one GitHub review:
   - a summary and a file-by-file walkthrough;
-  - inline comments on the changed lines, each with a severity and the rule
-    it rests on;
+  - every finding as a review thread, with a severity and the rule it rests
+    on: on the changed lines, or on the file when it is about lines outside
+    the change. One on a file the promote does not change is a thread on a
+    changed file, naming its real place. A finding that asks for no change
+    and no decision is not posted;
   - a GitHub suggestion block wherever the fix is a small edit, so it is
     applied in one click;
   - the pull request's failing checks (linters, security scanning, tests),
     read from GitHub, listed in the summary rather than re-run.
-- **Agent pull requests** are reviewed first against their task (Done when
-  and Constraints: is the objective met), then against the standards. The
-  agent's pull request carries its task's Done when and Constraints in its
-  body so the reviewer and the owner read the same objective. The board's
-  post-merge Review check stays as it is and is not duplicated.
 - **Incremental.** A new push to a reviewed pull request is reviewed only
   from the last commit already reviewed, recorded through the API.
 - **Context.** The model reads the diff, the changed files in full and a map
@@ -153,9 +154,21 @@ request.
   evaluator-cog's whole-repository pass.
 - **Strictness** is set per repository (which severities are posted), in the
   repository's own configuration.
-- **Advisory only.** The reviewer comments and blocks nothing. Agent pull
-  requests stay drafts the owner merges. Promote pull requests are never held
-  by it.
+- **Every finding gets an outcome.** After a review with findings, of any
+  severity, a capped agent run in the same job gives each one: FIXED, a
+  pull request into `dev` whose thread the next review resolves when it sees
+  the fix; ACCEPTED, for WARN and INFO only, the reason posted as a reply and
+  the thread resolved; or NEEDS OWNER, a question, the thread left open. An
+  ERROR is never accepted by the run. On a head that is itself a review fix,
+  findings are accepted or left open and never fixed again.
+- **An open thread holds the promote.** `main` requires conversations
+  resolved, and requires the review of the promote's current head to be over,
+  so a promote cannot merge ahead of its findings. A finding with no outcome
+  (a cap reached, a failed run) stays open. A review that was skipped or
+  failed holds nothing, so an outage never blocks a merge. All of this stays
+  in the pull request: no board task and no GitHub Issue. This replaces the
+  first version's advisory-only review, and the later one where only an ERROR
+  held: WARN and INFO findings listed in the review body were not acted on.
 
 ### 5. Chat and commands
 
@@ -170,8 +183,7 @@ request.
 ### 6. Cost
 
 - **Model by job:** a small model reviews promote pull requests; the stronger
-  model reviews agent pull requests; the agent runs only for chat and
-  commands.
+  one runs to answer a review's findings and for chat and commands.
 - **Prompt caching:** the generated standards and the repository map are a
   cached prefix, so each review pays mostly for its own diff.
 - **Caps:** a cap per review, per command run and per month, held in Doppler,
@@ -251,9 +263,9 @@ deterministic; one cheap call per promote reviews before merge.
 subdirectory with a no-fleet-terms test: one place to edit, still portable by
 copying the folder.
 
-**Blocking merges on the review.** Deferred: once the reviewer has proven
-itself, an agent pull request that passes review to standard may stop being a
-draft and auto-merge into `dev`. Not this decision.
+**Only ERROR findings hold the promote.** How it ran from 2026-12-18 to
+2026-12-23. Nearly every finding was a WARN or an INFO, so it was listed in the
+review body and nothing asked for an answer.
 
 ---
 
