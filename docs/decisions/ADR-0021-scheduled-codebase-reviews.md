@@ -254,7 +254,7 @@ music-history-cog, 2026-12-23, review 690.
 
 - **Cost.** 0.97 USD, against an estimate of 1.32, in under four minutes. The
   dry run's estimates for every active repository come to about 52 USD, 2.15
-  on average, the largest 8.29. So a month of four is about 9 USD at the
+  on average, the largest 8.29. So a month of seven is about 15 USD at the
   average, and no repository is expected to reach the cap of 10. An ecosystem
   review has no estimate yet; the cap holds it to 10.
 - **Results.** 10 findings and 1 improvement. The session accepted 10, one of
@@ -272,4 +272,6 @@ music-history-cog, 2026-12-23, review 690.
   never reviews on a re-run, and can file a recorded review by itself.
 - **Not known.** How much of the repository was opened: the run that failed to
   file did not keep it. The next review's task says so.
-- **The values stay:** 10 USD a review, 30 a month, four repositories.
+- **The values from here:** 10 USD a review and 30 a month, as before, and
+  up to seven repositories a month instead of four, which takes a cycle from
+  six months to about three and a half. The budget still ends a month that costs more.
