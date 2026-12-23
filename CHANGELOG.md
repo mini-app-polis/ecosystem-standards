@@ -1,3 +1,9 @@
+# [7.46.0](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.45.0...v7.46.0) (2026-12-23)
+
+### Features
+
+* **standards:** allow the codebase review's task and record its outcomes ([8e691b6](https://github.com/mini-app-polis/ecosystem-standards/commit/8e691b60eadd88fe659f2deba9532e32ff01408f))
+
 # [7.45.0](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.44.1...v7.45.0) (2026-12-23)
 
 ### Features
