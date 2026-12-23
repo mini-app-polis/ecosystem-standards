@@ -267,10 +267,12 @@ standards:
       GitHub Actions handles lint, tests, deploys, and semantic-release.
       It does not trigger pipeline flows. Drive-event triggers go through
       watcher-cog, which asks api-kaianolevine-com to enqueue the work
-      onto the cog's queue; the API is the only producer. A release job's
-      conformance request through the shared evaluate.yml is the one
-      sanctioned call from a workflow. `repository_dispatch` as a trigger
-      relay for cogs is a retired pattern.
+      onto the cog's queue; the API is the only producer. Two calls from a
+      workflow are sanctioned: a release job's conformance request through
+      the shared evaluate.yml, and the codebase review filing its task
+      through the API (ADR-0021), which starts no pipeline flow.
+      `repository_dispatch` as a trigger relay for cogs is a retired
+      pattern.
     checkable: true
     check_notes: >
       DETERMINISTIC CHECK.
@@ -290,8 +292,9 @@ standards:
         (3) Flag any workflow that POSTs to an internal API endpoint
             that starts pipeline work (e.g. /v1/trigger, /v1/<cog>/runs) —
             that belongs to watcher-cog, not to a workflow acting as a
-            relay. The shared evaluate.yml's conformance request is the
-            exception.
+            relay. The shared evaluate.yml's conformance request and the
+            shared codebase-review.yml's task (POST /v1/tasks) are the
+            exceptions.
 
   - id: CD-007
 

@@ -570,6 +570,6 @@ terminology:
     definition: 'The mechanism that causes a pipeline run: a job api-kaianolevine-com
       enqueues onto the cog''s queue, asked for by watcher-cog (Drive events), by a
       release job''s evaluate request (conformance), or by an operator. GitHub Actions
-      is not a trigger mechanism beyond that evaluate request (CD-006).
+      is not a trigger mechanism beyond the calls CD-006 allows.
 
       '

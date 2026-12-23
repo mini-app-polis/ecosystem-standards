@@ -189,6 +189,7 @@ ecosystem-standards/
 │   └── layout.yaml                 ← LAYOUT
 ├── coding-standards/               ← CODE: portable coding standards (ADR-0019);
 │                                      no fleet terms inside (scripts/fleet_terms.py)
+├── codebase-reviews/               ← what became of each codebase review's results (ADR-0021)
 ├── docs/
 │   ├── decisions/                  ← ADRs (ADR-NNNN-slug.md)
 │   │   └── README.md               ← ADR index

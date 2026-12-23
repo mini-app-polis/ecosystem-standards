@@ -93,6 +93,7 @@ ecosystem-standards/
 ├── coding-standards/               ← CODE — the owner's portable coding standards (ADR-0019);
 │   ├── README.md                   ←   no fleet terms inside, so the folder can be copied out
 │   └── general.yaml                ←   compiled into the catalog beside standards/
+├── codebase-reviews/               ← what became of each codebase review's results (ADR-0021)
 ├── scripts/                        ← catalog tooling (PyYAML only; stdlib otherwise)
 │   ├── catalog_sources.py          ← shared loading, so validator and compiler agree
 │   ├── validate_catalog.py         ← every CI check; runnable by hand before pushing
