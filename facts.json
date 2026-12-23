@@ -8,10 +8,10 @@
       "as_of": "2026-12-16"
     },
     "services_active": {
-      "value": 21,
+      "value": 24,
       "description": "Active services in the ecosystem registry",
       "source": "count: ecosystem.yaml services where status=active",
-      "as_of": "2026-12-16"
+      "as_of": "2026-12-23"
     },
     "pipeline_cogs": {
       "value": 11,
@@ -22,15 +22,15 @@
     "services_by_host": {
       "value": {
         "aws": 1,
-        "aws-lambda": 10,
+        "aws-lambda": 11,
         "cloudflare-pages": 6,
         "github": 2,
-        "railway": 4,
+        "railway": 3,
         "unset": 2
       },
       "description": "Services in the ecosystem registry, by where they run",
       "source": "count: ecosystem.yaml services by host",
-      "as_of": "2026-12-16"
+      "as_of": "2026-12-23"
     },
     "adrs": {
       "value": 20,
@@ -51,10 +51,10 @@
       "as_of": "2026-12-14"
     },
     "test_functions": {
-      "value": 47,
+      "value": 51,
       "description": "Test functions in the test suites (def test_*, each parametrized function once)",
       "source": "matches: tests/**/test_*.py /(?m)^\\s*(?:async\\s+)?def test_\\w+/",
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-23"
     }
   }
 }

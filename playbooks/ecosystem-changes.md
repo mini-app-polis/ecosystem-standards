@@ -59,6 +59,10 @@ role.
      dod_type: <dod_key>          # key in definitions-of-done.yaml, or null
      language: python             # python | typescript | astro | yaml | ...
      host: railway                # or aws-lambda, cloudflare-pages, etc.
+     goal: >-                     # who it is for and what they can do because
+       ...                        # of it; the owner approves it
+     working_when: >-             # how to tell the goal is being met
+       ...
      description: >
        One-paragraph description — what the service does, what it
        consumes, what it produces.

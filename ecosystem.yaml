@@ -1,3 +1,15 @@
+# What each system is for, and how to tell it is succeeding. `goal` says who
+# it is for and what they can do because of it, and names no technology, so a
+# different way of reaching it can be considered. `working_when` is how to
+# tell. Goals are the owner's: a review may question one, never rewrite it.
+# These first two are for the ecosystem as a whole.
+goal: >-
+  Automates everything it can across the owner's dancing, DJing, teaching
+  and software work, to reduce mistakes, save time and cut the overhead of
+  managing it all by hand.
+working_when: >-
+  Routine work happens without him, mistakes are rare and caught, and
+  running it takes less time than it saves.
 services:
 - id: watcher-cog
   type: trigger-cog
@@ -6,6 +18,12 @@ services:
   language: python
   cog_subtype: trigger
   host: aws-lambda
+  goal: >-
+    Work starts by itself: dropping a file in a folder, or reaching a set
+    time, is all it takes.
+  working_when: >-
+    Every file is picked up within minutes and handled once, and scheduled
+    jobs run on time.
   description: 'Config-driven Google Drive folder watcher. An AWS Lambda function
     on a 1-minute EventBridge schedule (ADR-0011), declared in mini-app-polis/infra
     (modules/scheduled-worker): each tick polls the Drive API and asks api-kaianolevine-com to run the cog that owns a folder when
@@ -27,11 +45,20 @@ services:
     '
 - id: music-history-cog
   type: pipeline-cog
-  status: development
+  status: active
   dod_type: new_cog
   language: python
   cog_subtype: pipeline
   host: aws-lambda
+  goal: >-
+    Every set the owner plays becomes a lasting, accurate record on his
+    site, and this is the layer that shares that record with outside
+    services that can use it, such as the music services where dancers
+    listen.
+  working_when: >-
+    Each set shows up on its own with the right date and venue, the outside
+    services match the record, and a problem with one never stops the
+    others.
   description: 'Set history, split from deejay-cog (ADR-0020): processes DJ set
     files and VirtualDJ live history into api-kaianolevine-com and keeps the set
     playlists in step. Takes over deejay-cog''s set-history function.
@@ -39,11 +66,18 @@ services:
     '
 - id: music-catalog-cog
   type: pipeline-cog
-  status: development
+  status: active
   dod_type: new_cog
   language: python
   cog_subtype: pipeline
   host: aws-lambda
+  goal: >-
+    The owner can trust his music library: every song is labeled
+    consistently, unwanted duplicates are gone, and nothing gets damaged
+    along the way.
+  working_when: >-
+    New music comes in without a backlog, it stays quiet when nothing has
+    changed, and no file is ever lost.
   description: 'The owner''s music library, split from deejay-cog (ADR-0020):
     new-music intake, retagging, the library jobs and reconcile against the
     catalog in api-kaianolevine-com, and fingerprinting. Takes over deejay-cog''s
@@ -52,11 +86,17 @@ services:
     '
 - id: deejaytools-worker-cog
   type: pipeline-cog
-  status: development
+  status: active
   dod_type: new_cog
   language: python
   cog_subtype: pipeline
   host: aws-lambda
+  goal: >-
+    Does the slow, heavy work for deejaytools, like building song files and
+    organizing event folders, so the portal stays quick.
+  working_when: >-
+    Files are ready before anyone goes looking for them, and a failed job
+    gets noticed.
   description: 'api-deejaytools'' heavy background jobs (ADR-0020): song builds,
     Drive jobs, song lengths, audio checks and waveforms. Claims each job and
     reports its result through api-deejaytools as a named machine; never reaches
@@ -70,6 +110,11 @@ services:
   language: python
   cog_subtype: pipeline
   host: aws-lambda
+  goal: >-
+    Tests every repo to make sure it follows all of the owner's standards.
+  working_when: >-
+    Every repo is checked against every standard that can be tested, and
+    what it reports is real and gets fixed.
   description: 'AI evaluation cog. Structural conformance checking on demand, as
     an AWS Lambda function behind its own SQS queue (evaluator-jobs):
     api-kaianolevine-com enqueues one job per repository — POST
@@ -87,6 +132,12 @@ services:
   language: python
   cog_subtype: pipeline
   host: aws-lambda
+  goal: >-
+    What gets said in a lesson or a voice note becomes structured notes or a
+    task, without the owner typing it up.
+  working_when: >-
+    Nothing recorded is lost, and the notes and tasks need little
+    correcting.
   description: 'Two pipelines in one Lambda function behind its own FIFO SQS queue
     (transcription-jobs.fifo). watcher-cog asks api-kaianolevine-com for one run per
     changed Drive file, and one message is one file (transcription-cog ADR-0007):
@@ -117,35 +168,20 @@ services:
   dod_type: new_cog
   language: python
   cog_subtype: pipeline
-  host: railway
-  description: 'Reads structured WCS notes from api-kaianolevine-com and maintains
-    the wcs-wiki markdown knowledge base.
-
-    Off Prefect as of 2026-09-23 and, for now, on Railway: a one-shot process,
-    one wake is one run, no resident container and no queue. It did not follow
-    the other three onto Lambda because GitPython needs a git executable the
-    managed python3.11 runtime does not ship, and because a full idempotent
-    re-render takes no arguments — every queue message would be identical. See
-    wiki-curator-cog ADR-0004.
-
-    It is moving to Lambda (decided 2026-10-14) once that design is finished.
-    Until then the pipeline-cog rules that describe a queue-driven Lambda —
-    PIPE-016, PIPE-017, PIPE-018, PIPE-020, CD-010 and CD-024 — are exempted
-    in its evaluator.yaml rather than deferred: they describe a runtime it
-    does not have yet. ADR-0013 records this, and db-ops, as the exceptions
-    to ADR-0009.
-
-    PIPE-016 and PIPE-019 still fail a repo that declares prefect. That check
-    stays: it is now a guard against regression rather than a description of
-    where the fleet is, and it is deliberately kept rather than retired with
-    the runtime it was written for.
-
-    status: active as of 2026-09-23, and that is what puts it in the sweep.
-    Registering it was not enough on its own: fleet_registry.active_services()
-    keeps only status == active, so while it said development the fan-out
-    skipped it and it was graded only when it cut a release — never regraded
-    when the catalog moved. It declared itself conformance-managed and was
-    enumerated by nothing.
+  host: aws-lambda
+  goal: >-
+    Everything in the owner's lessons and notes becomes one connected West
+    Coast Swing reference that keeps growing, where he can look up any
+    concept and how it relates to others.
+  working_when: >-
+    He uses it to answer real questions, new notes show up in it on their
+    own, and corrections stick.
+  description: 'Builds the WCS wiki from the lessons and notes in
+    api-kaianolevine-com and stores each page there as a document, served
+    filtered by what each reader may see. A Lambda function behind its own FIFO
+    SQS queue: when a lesson or note is composed the API enqueues a job, and
+    each job names the ones that follow it (wiki-curator-cog ADR-0006). The
+    wcs-wiki markdown repository is a local export of the same pages.
 
     '
 - id: task-manager-cog
@@ -155,6 +191,12 @@ services:
   language: python
   cog_subtype: pipeline
   host: aws-lambda
+  goal: >-
+    The owner can see what's waiting, being worked on or done, and ready
+    work gets started, without him maintaining the board.
+  working_when: >-
+    The board matches reality without hand edits, and ready tasks don't sit
+    waiting for him to move them.
   description: 'The one writer to the Asana task board. A Lambda function behind
     its own FIFO SQS queue (task-manager-jobs.fifo, one message group). Sources
     of tasks ask api-kaianolevine-com (POST /v1/tasks) with a task draft, and
@@ -174,6 +216,12 @@ services:
   language: python
   cog_subtype: pipeline
   host: aws-lambda
+  goal: >-
+    A rough idea becomes a task that's ready to start, with the owner asked
+    only what he alone can answer.
+  working_when: >-
+    Refined tasks get done without coming back for more detail, and the
+    questions it asks are worth his time.
   description: 'Refines tasks on the Asana board. A Lambda function behind its
     own SQS queue (task-refiner-jobs, one delivery per job). task-manager-cog
     sends it a task that is not ready through api-kaianolevine-com (POST
@@ -192,6 +240,12 @@ services:
   language: python
   cog_subtype: pipeline
   host: aws-lambda
+  goal: >-
+    Every credential the ecosystem uses is known and gets replaced on
+    schedule, or right away if one leaks, without breaking anything.
+  working_when: >-
+    Nothing is overdue, rotations cause no outages, and few need to be done
+    by hand.
   description: 'Rotates the fleet''s secrets and records each rotation. Holds the
     inventory of every credential the fleet holds (never a value), the record
     of rotations, and scripts/rotate.py, which rotates, verifies and records a
@@ -207,6 +261,12 @@ services:
   language: python
   cog_subtype: pipeline
   host: railway
+  goal: >-
+    If a database is lost or damaged, the data can be brought back, and
+    trouble can be seen coming.
+  working_when: >-
+    Restores are tested regularly and succeed, and the most data that could
+    be lost is an amount the owner has accepted.
   description: 'Postgres operations for the two production databases on Railway
     (Postgres and Postgres-deejaytools). One repository, three Railway cron
     services in production, each with its own start command so a failure in one
@@ -227,6 +287,13 @@ services:
   language: python
   framework: fastapi
   host: railway
+  goal: >-
+    The central point of the whole ecosystem, where the owner's data lives
+    and is managed. His sites, automations and outside services all go
+    through it, each with only the access it should have.
+  working_when: >-
+    There's never a second, conflicting copy of anything, people and
+    machines see only what they should, and an outage is rare and noticed.
   description: 'Primary ecosystem API. DJ sets, tracks, catalog, evaluations, feature
     flags, contact form, resume endpoints. Sole API for the kaianolevine.com ecosystem.
 
@@ -237,6 +304,12 @@ services:
   dod_type: null
   language: python
   package: miniapppolis-identity
+  goal: >-
+    Every person and machine can do only what they're allowed to, decided by
+    the same rules everywhere.
+  working_when: >-
+    Nobody gets in where they shouldn't or is blocked where they should be
+    allowed, and every important action can be traced to who did it.
   description: "The cross-ecosystem identity and authorization contract. Defines one\
     \ binding \u2014 verify, resolve, authorize, emit_audit \u2014 plus the principal\
     \ store schema, the scope vocabulary, the decision function, and cross-language\
@@ -250,6 +323,12 @@ services:
   dod_type: null
   language: python
   package: miniapppolis-common-utils
+  goal: >-
+    Anything more than one Python service needs is built once and shared, so
+    a fix or improvement reaches all of them.
+  working_when: >-
+    No Python service carries its own copy of something shared, and taking
+    an update is routine.
   description: "Shared Python utilities. Google API client (Drive, Sheets), LLM client\
     \ (Anthropic, OpenAI), structured logging, metadata helpers, and KaianoApiClient\
     \ \u2014 the ecosystem API client, which resolves the caller's own named machine\
@@ -261,6 +340,12 @@ services:
   dod_type: null
   language: yaml
   host: github
+  goal: >-
+    The owner's decisions and standards are written down once, apply across
+    every repo, and his coding standards can go with him to other work.
+  working_when: >-
+    He rarely has to repeat a correction, and every standard is worth
+    keeping.
   description: 'Machine-readable ecosystem standards. Single source of truth for all
     architectural decisions, patterns, and conventions. Versioned YAML files consumed
     by evaluator-cog at runtime. Semantic-release owns versioning via index.yaml.
@@ -272,21 +357,34 @@ services:
   dod_type: null
   language: yaml
   host: github
-  description: "The org-wide GitHub configuration repo. Holds the fleet's reusable\
-    \ workflows: security.yml (secret scanning, a dependency audit, static analysis\
-    \ and SBOM generation), python-test.yml, lambda-deploy.yml, evaluate.yml, promote.yml,\
-    \ automerge.yml, railway-plan.yml and railway-apply.yml. SEC-002 through\
-    \ SEC-005 accept a job delegating to it in place of inline steps; registering\
-    \ it here is what makes that honest, because the steps are then evaluated once\
-    \ rather than being invisible in every consumer. Consumers pin the moving `v3`\
-    \ tag; a breaking change gets `v4` instead. No release automation \u2014 CHANGELOG.md\
-    \ is maintained by hand.\n"
+  goal: >-
+    The centralized, shared pipeline that all CI/CD goes through: every
+    repo's changes are tested, reviewed and released the same way.
+  working_when: >-
+    Broken changes are stopped before production, no repo needs its own
+    version of the pipeline, and routine failures get fixed without the
+    owner.
+  description: 'The org-wide GitHub configuration repo. Holds the canonical
+    pipeline every repository calls (test, security, build, deploy, verify,
+    release and evaluation), and the fleet''s workflows around it: promotion,
+    automerge, the pull request reviewer, the agent and dependency fixes.
+    SEC-002 through SEC-005 accept a job delegating to it in place of inline
+    steps, which are evaluated once, here. Consumers pin the moving tag of the
+    current major, which pipeline.yaml names.
+
+    '
 - id: infra
   type: infrastructure
   status: active
   dod_type: null
   language: hcl
   host: aws
+  goal: >-
+    Everything the ecosystem runs on is defined in one place, so it can be
+    reviewed, changed safely and rebuilt.
+  working_when: >-
+    Nothing important exists only because someone set it up by hand, and the
+    bill holds no surprises.
   description: 'The AWS account in Terraform: one root, remote state in S3, the
     account''s shared resources, and every pipeline cog''s runtime through one
     cog-worker module block per cog (ADR-0010). Plans on pull requests from dev and
@@ -300,6 +398,12 @@ services:
   language: python
   framework: fastapi
   host: railway
+  goal: >-
+    Does the managing behind the deejaytools portal: dancers' and DJs' music
+    and planning around events, and who gets access to what.
+  working_when: >-
+    No song or queue spot is ever lost, people see only what they should,
+    and it stays fast during an event.
   description: 'FastAPI API for deejaytools.com on PostgreSQL. Events with per-event
     staff roles, floor trial sessions and their queues, check-ins, partners, managed
     partnerships, teams, songs and their Google Drive files, and event song
@@ -315,6 +419,11 @@ services:
   language: typescript
   framework: react
   host: cloudflare-pages
+  goal: >-
+    The portal where dancers and DJs manage their music and planning around
+    events.
+  working_when: >-
+    Real events run on it, and most people finish without help.
   description: 'React web application for deejaytools.com. WCS routine management
     platform: events, sessions, floor trials, check-in queue, partner, team and song
     management, feedback, a staff portal and admin. Clerk sign-in. Vite + React +
@@ -327,14 +436,28 @@ services:
   dod_type: new_frontend_site
   language: astro
   host: cloudflare-pages
-  description: "The kaianolevine.com landing page: one page pointing to the software\
-    \ and West Coast Swing sites. Calls no API.\n"
+  goal: >-
+    Anyone looking for the owner gets to the right place in one step, and
+    clients can book through the pages it hosts.
+  working_when: >-
+    No address leads to a dead end, and the bookings come through.
+  description: 'The kaianolevine.com landing page, pointing to the software and
+    West Coast Swing sites. Also hosts unlisted pages at their own addresses,
+    which read their content and booking from api-kaianolevine-com.
+
+    '
 - id: website-astro-software
   type: static-site
   status: active
   dod_type: new_frontend_site
   language: astro
   host: cloudflare-pages
+  goal: >-
+    An employer or client can see live proof that the owner builds and runs
+    real systems, and can book time with him.
+  working_when: >-
+    It leads to conversations about work, and what it shows is always
+    current.
   description: "Software portfolio site. Queries api-kaianolevine-com live for DJ\
     \ sets, catalog, stats, and evaluation findings. Hosts the feature flag admin\
     \ panel at /admin (Clerk-authenticated, admin role required) \u2014 the canonical\
@@ -345,6 +468,13 @@ services:
   dod_type: new_frontend_site
   language: astro
   host: cloudflare-pages
+  goal: >-
+    The owner's West Coast Swing home. Dancers can find and listen to his
+    sets and book him, and he can manage his music and notes behind a
+    sign-in.
+  working_when: >-
+    New sets appear without manual work, bookings come through it, and he
+    does his music and notes admin there rather than somewhere else.
   description: West Coast Swing personal site. wcs.kaianolevine.com.
 - id: website-astro-wcsmn
   type: static-site
@@ -352,6 +482,11 @@ services:
   dod_type: new_frontend_site
   language: astro
   host: cloudflare-pages
+  goal: >-
+    Anyone in Minnesota can find where to dance West Coast Swing: the events
+    and the groups that run them.
+  working_when: >-
+    The listings are current without regular upkeep.
   description: "West Coast Swing community resource for Minnesota \u2014 events and\
     \ organizations. wcsmn.com. Read-only: the site never authenticates or writes,\
     \ and the homepage calendar reads the Google Calendar API from the browser.\n"
@@ -361,6 +496,11 @@ services:
   dod_type: new_frontend_site
   language: astro
   host: cloudflare-pages
+  goal: >-
+    Kristen's students and event organizers can see what she offers, where
+    she'll be, and how to reach her.
+  working_when: >-
+    It stays current without her or the owner touching it.
   description: "Personal site for Kristen Wallace (WCS instructor), kristenwallace.com.\
     \ Freelance build. Events are baked in at build time from a public iCloud feed,\
     \ so a scheduled workflow pings the Cloudflare Pages deploy hook twice daily to\
@@ -375,8 +515,8 @@ patterns:
     description: How pipelines are scheduled and executed
     current: 'SQS + Lambda (ADR-0009, ADR-0010). api-kaianolevine-com is the only
       producer; each pipeline cog is a Lambda function behind its own queue,
-      declared in mini-app-polis/infra. wiki-curator-cog and db-ops run as
-      one-shot Railway processes instead.'
+      declared in mini-app-polis/infra. db-ops runs as one-shot Railway
+      processes instead.'
   python_shared_library:
     description: Shared Python utility library name
     current: common-python-utils
@@ -402,8 +542,8 @@ terminology:
   cog:
     definition: 'A Python worker with no HTTP server and no port binding. Pipeline
       cogs are AWS Lambda functions behind their own SQS queue (ADR-0009); trigger
-      cogs are Lambda functions on an EventBridge schedule (ADR-0011); wiki-curator-cog
-      and db-ops run as one-shot Railway processes. The canonical service type for
+      cogs are Lambda functions on an EventBridge schedule (ADR-0011); db-ops
+      runs as one-shot Railway processes. The canonical service type for
       all automation, processing, and evaluation work in the ecosystem.
 
       '

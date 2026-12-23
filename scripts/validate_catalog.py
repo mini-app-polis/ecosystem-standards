@@ -291,8 +291,13 @@ def check_file_level_meta_002(errors: Errors) -> None:
                 )
 
 
+#: What a system is for, and how to tell it is succeeding.
+GOAL_FIELDS = ("goal", "working_when")
+
+
 def check_services(ecosystem: dict, dod: dict, errors: Errors) -> None:
-    """Every active service declares a valid ``dod_type``.
+    """Every active service declares a valid ``dod_type`` and its goal, and
+    so does the ecosystem as a whole.
 
     Scoped to ``ecosystem.yaml``, which is slated for removal. When the
     registry goes, this check goes with it — there is no service list left
@@ -301,11 +306,17 @@ def check_services(ecosystem: dict, dod: dict, errors: Errors) -> None:
     """
     if not ECOSYSTEM_PATH.exists():
         return
+    for name in GOAL_FIELDS:
+        if not str(ecosystem.get(name) or "").strip():
+            errors.add(f"ecosystem.yaml: missing or empty top-level '{name}'")
     valid_dod = set((dod.get("definitions_of_done") or {}).keys()) | {None}
     for service in ecosystem.get("services") or []:
         if service.get("status") != "active":
             continue
         service_id = service.get("id")
+        for name in GOAL_FIELDS:
+            if not str(service.get(name) or "").strip():
+                errors.add(f"{service_id}: missing or empty '{name}'")
         if "dod_type" not in service:
             errors.add(f"{service_id}: missing dod_type")
         elif service["dod_type"] not in valid_dod:
