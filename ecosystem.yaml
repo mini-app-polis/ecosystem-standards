@@ -6,10 +6,12 @@
 goal: >-
   Automates everything it can across the owner's dancing, DJing, teaching
   and software work, to reduce mistakes, save time and cut the overhead of
-  managing it all by hand.
+  managing it all by hand. It is built to the standard of enterprise
+  software, within a limited budget.
 working_when: >-
   Routine work happens without him, mistakes are rare and caught, and
-  running it takes less time than it saves.
+  running it takes less time than it saves. Where it falls short of
+  enterprise practice, cost is the reason and the choice is written down.
 services:
 - id: watcher-cog
   type: trigger-cog
