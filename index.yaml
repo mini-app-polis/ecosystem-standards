@@ -815,6 +815,15 @@ schema:
         `schema.layouts` instead and remove both exceptions.
 
   service_fields:
+    goal: >
+      One or two sentences on who the service is for and what they can do
+      because of it. Names no technology, so a different way of reaching the
+      goal can be considered. Required for an active service, and at the top
+      of ecosystem.yaml for the ecosystem as a whole. The owner's: a review
+      may question a goal, never rewrite it.
+    working_when: >
+      How to tell the goal is being met, in terms of what happens rather than
+      how it is built. Required wherever goal is.
     org: >
       GitHub organisation the repo lives under. Optional — omit it and the
       repo resolves under `mini-app-polis`, which is where nearly all of
