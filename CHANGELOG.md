@@ -1,3 +1,9 @@
+# [7.45.0](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.44.1...v7.45.0) (2026-12-23)
+
+### Features
+
+* **registry:** give every service and the ecosystem a goal and how to tell it is met ([6b7727a](https://github.com/mini-app-polis/ecosystem-standards/commit/6b7727a4cb3191918aeefd434e66ed7a6d80e472))
+
 ## [7.44.1](https://github.com/mini-app-polis/ecosystem-standards/compare/v7.44.0...v7.44.1) (2026-12-16)
 
 
