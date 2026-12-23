@@ -132,7 +132,10 @@ a goal and never rewrites one: goals are the owner's.
   improvements, for what could be better, listed apart. An ecosystem review
   has only suggestions.
 - **Checked first.** A second look, with a fresh context, tests each result
-  against the code and drops what does not hold up.
+  against the code and drops what does not hold up or needs nothing done.
+- **Not blind to the rest of the fleet.** Both looks can read `infra` and
+  `common-python-utils`, so what is scheduled or handled there is not
+  reported as missing. Only the repository under review gets results.
 - **Nothing hidden.** The task says how many results were left out, and which
   parts of the scope the budget did not reach, so a short list never reads as
   a clean one.
@@ -247,4 +250,26 @@ The repository review first. Each step is a task of its own.
 
 ### The trial
 
-Not run yet.
+music-history-cog, 2026-12-23, review 690.
+
+- **Cost.** 0.97 USD, against an estimate of 1.32, in under four minutes. The
+  dry run's estimates for every active repository come to about 52 USD, 2.15
+  on average, the largest 8.29. So a month of four is about 9 USD at the
+  average, and no repository is expected to reach the cap of 10. An ecosystem
+  review has no estimate yet; the cap holds it to 10.
+- **Results.** 10 findings and 1 improvement. The session accepted 10, one of
+  them in part, and turned down 1; they became seven tasks. One the owner
+  widened, since the fix suggested would have missed a partial failure, and
+  one described a fault that was live on four playlists.
+- **What was wrong with them.** One and a half rested on code in another
+  repository the review could not see. One had another result's text. Two
+  said themselves that they were minor or planned. Each is changed in
+  the job: both looks read `infra` and `common-python-utils`, a verdict must
+  name the result it is about, and one that asks for no change is dropped.
+- **What went wrong around it.** The task could not be filed, because the API
+  running then did not know its source, and a re-run began to pay for the
+  same review again before it was cancelled. The job now asks the API first,
+  never reviews on a re-run, and can file a recorded review by itself.
+- **Not known.** How much of the repository was opened: the run that failed to
+  file did not keep it. The next review's task says so.
+- **The values stay:** 10 USD a review, 30 a month, four repositories.
