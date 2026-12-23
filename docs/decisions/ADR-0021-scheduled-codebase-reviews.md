@@ -256,7 +256,8 @@ music-history-cog, 2026-12-23, review 690.
   dry run's estimates for every active repository come to about 52 USD, 2.15
   on average, the largest 8.29. So a month of seven is about 15 USD at the
   average, and no repository is expected to reach the cap of 10. An ecosystem
-  review has no estimate yet; the cap holds it to 10.
+  review is estimated at 4.45, for the documents and configuration it starts
+  from; the cap holds it to 10.
 - **Results.** 10 findings and 1 improvement. The session accepted 10, one of
   them in part, and turned down 1; they became seven tasks. One the owner
   widened, since the fix suggested would have missed a partial failure, and
