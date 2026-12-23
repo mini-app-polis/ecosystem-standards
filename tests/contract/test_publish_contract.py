@@ -48,6 +48,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 import unittest
 import urllib.error
 import urllib.parse
@@ -106,6 +107,32 @@ def _get_json(path: str) -> Any:
     )
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.loads(response.read())
+
+
+#: Public and answered from the database, so an answer means both are up.
+_READY_PATH = "/v1/evaluations?limit=1"
+
+
+def setUpModule() -> None:
+    """Wait up to three minutes for the development API and its database, which
+    sleep when idle: the first requests after a wake can hang or answer 5xx.
+    The same rule as common-python-utils' wait_until_ready."""
+    give_up_at = time.monotonic() + 180
+    delay = 1.0
+    while True:
+        try:
+            _get_json(_READY_PATH)
+            return
+        except urllib.error.HTTPError as exc:
+            if exc.code < 500:
+                return
+            last = f"HTTP {exc.code}"
+        except OSError as exc:
+            last = f"{type(exc).__name__}: {exc}"
+        if time.monotonic() + delay > give_up_at:
+            raise RuntimeError(f"{API} was not ready after 180s (last: {last})")
+        time.sleep(delay)
+        delay = min(delay * 2, 15.0)
 
 
 def _resolve(spec: dict[str, Any], schema: dict[str, Any]) -> dict[str, Any]:
