@@ -36,6 +36,7 @@ For the process of writing or superseding an ADR, see
 | ADR-0019 | Accepted  | [Pull Requests Are Reviewed Against Portable Coding Standards, by a Reviewer Built in .github](ADR-0019-pr-review-against-portable-coding-standards.md) |
 | ADR-0020 | Accepted  | [deejay-cog Splits Into music-history-cog and music-catalog-cog, and api-deejaytools' Heavy Jobs Move to deejaytools-worker-cog](ADR-0020-deejay-cog-split-and-deejaytools-worker.md) |
 | ADR-0021 | Accepted  | [The Existing Code Is Reviewed on a Schedule, Against Each System's Goal, and a Person Decides What Becomes Work](ADR-0021-scheduled-codebase-reviews.md) |
+| ADR-0022 | Accepted  | [Architecture Changes Deferred or Declined, and What Would Bring Each Back](ADR-0022-deferred-architecture-changes.md) |
 
 ---
 
@@ -271,6 +272,16 @@ ecosystem once per cycle, against the goals in `ecosystem.yaml`. Each review
 files one task; a working session with the owner decides what becomes work.
 Capped by budget, measured against enterprise practice, and results stay off
 public logs.
+
+**ADR-0022 — Architecture Changes Deferred or Declined.**
+A change worth making only if something happens is recorded in an ADR, with
+why it waits and what would bring it back, and goes on the board only when it
+has a clear timeline. Deferred: an API of its own for the fleet tooling,
+short-lived machine tokens, generated API clients, one entry record per event
+in deejaytools, our own person ids, and one table for outside music links.
+Declined: a second copy of the music library, and an owning organizer above
+each deejaytools event. The ecosystem review (ADR-0021) checks whether the
+reasons still hold.
 
 ---
 
